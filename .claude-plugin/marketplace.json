@@ -1,0 +1,12 @@
+{
+  "name": "illinois-splunk-plugins",
+  "owner": { "name": "jeking-illinois" },
+  "description": "Claude Code plugins for working with the University of Illinois Splunk Cloud environment.",
+  "plugins": [
+    {
+      "name": "illinois-splunk-mcp",
+      "source": "./plugins/illinois-splunk-mcp",
+      "description": "Connects to the Illinois Splunk Cloud MCP Server; the bearer token is stored in the OS credential store."
+    }
+  ]
+}

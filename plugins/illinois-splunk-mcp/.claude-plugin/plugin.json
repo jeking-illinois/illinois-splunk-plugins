@@ -1,0 +1,23 @@
+{
+  "name": "illinois-splunk-mcp",
+  "version": "0.1.0",
+  "description": "Connects to the Illinois Splunk Cloud MCP Server; the bearer token is stored in the OS credential store.",
+  "author": { "name": "jeking-illinois" },
+  "repository": "https://github.com/jeking-illinois/illinois-splunk-plugins",
+  "license": "MIT",
+  "userConfig": {
+    "mcp_url": {
+      "type": "string",
+      "title": "Illinois Splunk MCP Server URL",
+      "description": "Full URL of the remote MCP endpoint",
+      "required": true
+    },
+    "mcp_token": {
+      "type": "string",
+      "title": "Bearer token",
+      "description": "Token sent as 'Authorization: Bearer <token>'",
+      "sensitive": true,
+      "required": true
+    }
+  }
+}
