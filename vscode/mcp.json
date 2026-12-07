@@ -1,0 +1,28 @@
+{
+  "inputs": [
+    {
+      "type": "promptString",
+      "id": "illinois-splunk-mcp-url",
+      "description": "Illinois Splunk MCP Server URL (full URL of the remote MCP endpoint)"
+    },
+    {
+      "type": "promptString",
+      "id": "illinois-splunk-mcp-token",
+      "description": "Illinois Splunk MCP bearer token",
+      "password": true
+    }
+  ],
+  "servers": {
+    "illinois-splunk-mcp": {
+      "type": "http",
+      "url": "${input:illinois-splunk-mcp-url}",
+      "headers": {
+        "Authorization": "Bearer ${input:illinois-splunk-mcp-token}"
+      }
+    },
+    "github": {
+      "type": "http",
+      "url": "https://api.githubcopilot.com/mcp/"
+    }
+  }
+}
