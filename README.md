@@ -21,5 +21,6 @@ Then browse with `/plugin`, or install a plugin directly:
 | Plugin | What it does |
 | --- | --- |
 | [illinois-splunk-mcp](plugins/illinois-splunk-mcp) | Connects to the Illinois Splunk Cloud MCP Server. You supply the URL and your token at install time; the token is kept in your OS credential store. |
+| [github-mcp](plugins/github-mcp) | Connects to GitHub's hosted MCP server. You supply a GitHub personal access token at install time; it is kept in your OS credential store. |
 
 No URLs, tokens, or other credentials are stored in this repository.
