@@ -1,6 +1,6 @@
 {
   "name": "illinois-splunk-mcp",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Connect to Illinois Splunk using your local OS credential store.",
   "author": { "name": "jeking-illinois" },
   "repository": "https://github.com/jeking-illinois/illinois-splunk-plugins",
