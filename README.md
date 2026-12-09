@@ -30,10 +30,6 @@ Then browse with `/plugin`, or install a plugin directly:
 
 Claude Code displays the marketplace name and plugin descriptions. The Illinois MCP plugin also declares a [directory icon](plugins/illinois-splunk-mcp/assets/illinois-splunk-directory.png) for an Anthropic directory listing. The Claude Code marketplace browser has no custom icon or color setting. [Anthropic plugin reference](https://code.claude.com/docs/en/plugins-reference#directory-listing-fields)
 
-## Microsoft 365 Copilot
-
-In **Plugins → Add → Upload**, choose the [Illinois Splunk skills ZIP](https://github.com/jeking-illinois/illinois-splunk-plugins/raw/refs/heads/main/m365/illinois-splunk-upload.zip). It bundles the seven skills below. For branded tenant distribution and live Splunk searches, see the [Microsoft 365 setup guide](m365/README.md).
-
 ## Shared skill plugins
 
 Each skill is a separate install in both marketplaces. Choose its name in the plugin directory, or install it from the command line. For example, install the dashboard converter in Codex with `codex plugin add splunk-dashboard-converter@illinois-splunk-plugins`, or in Claude Code with `/plugin install splunk-dashboard-converter@illinois-splunk-plugins`.
