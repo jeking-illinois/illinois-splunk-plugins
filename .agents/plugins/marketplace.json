@@ -1,0 +1,12 @@
+{
+  "name": "illinois-splunk-plugins",
+  "interface": { "displayName": "Illinois Splunk Plugins" },
+  "plugins": [
+    {
+      "name": "illinois-splunk-mcp",
+      "source": { "source": "local", "path": "./codex/plugins/illinois-splunk-mcp" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_USE" },
+      "category": "Productivity"
+    }
+  ]
+}

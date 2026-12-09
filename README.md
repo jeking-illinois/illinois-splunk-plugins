@@ -1,8 +1,12 @@
 # illinois-splunk-plugins
 
-A [Claude Code plugin marketplace](https://code.claude.com/docs/en/plugin-marketplaces) for the University of Illinois Splunk Cloud environment.
+A plugin collection for the University of Illinois Splunk Cloud environment.
 
-## Add the marketplace
+## ChatGPT desktop (Codex)
+
+Add `jeking-illinois/illinois-splunk-plugins` as a marketplace, then select **Illinois Splunk Plugins → Illinois Splunk MCP**. Follow the [one-time credential setup](codex/plugins/illinois-splunk-mcp/README.md) to connect.
+
+## Claude Code
 
 In a Claude Code session:
 
@@ -16,7 +20,7 @@ Then browse with `/plugin`, or install a plugin directly:
 /plugin install illinois-splunk-mcp@illinois-splunk-plugins
 ```
 
-## Plugins
+### Claude Code plugins
 
 | Plugin | What it does |
 | --- | --- |
@@ -27,4 +31,4 @@ Then browse with `/plugin`, or install a plugin directly:
 
 The same MCP servers are available for GitHub Copilot Chat in VS Code; see [vscode/](vscode). Tokens go into VS Code's secret storage.
 
-No URLs, tokens, or other credentials are stored in this repository.
+The Illinois Splunk endpoint and user credentials stay outside this repository.

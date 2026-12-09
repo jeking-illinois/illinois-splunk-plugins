@@ -1,0 +1,15 @@
+{
+  "name": "illinois-splunk-mcp",
+  "version": "0.1.0",
+  "description": "Connect to Illinois Splunk using your local OS credential store.",
+  "author": { "name": "jeking-illinois" },
+  "repository": "https://github.com/jeking-illinois/illinois-splunk-plugins",
+  "license": "NCSA",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Illinois Splunk MCP",
+    "shortDescription": "Connect to the Illinois Splunk Cloud MCP Server.",
+    "longDescription": "Install uv and run the one-time credential setup from the plugin README, then start a new chat to use your Splunk tools.",
+    "websiteURL": "https://github.com/jeking-illinois/illinois-splunk-plugins/tree/main/codex/plugins/illinois-splunk-mcp"
+  }
+}

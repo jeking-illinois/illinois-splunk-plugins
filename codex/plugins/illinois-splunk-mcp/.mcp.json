@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "illinois-splunk-mcp": {
+      "command": "uv",
+      "args": ["run", "--script", "splunk_mcp.py", "serve"],
+      "cwd": ".",
+      "startup_timeout_sec": 90
+    }
+  }
+}
