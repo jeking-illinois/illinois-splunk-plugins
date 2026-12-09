@@ -1,0 +1,93 @@
+{
+  "name": "illinois-splunk",
+  "displayName": "Illinois Splunk",
+  "description": "Illinois Splunk Cloud MCP server and Splunk agent skills for GitHub Copilot Chat.",
+  "version": "0.1.0",
+  "publisher": "jeking-illinois",
+  "license": "SEE LICENSE IN LICENSE",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/jeking-illinois/illinois-splunk-plugins"
+  },
+  "icon": "icon.png",
+  "engines": {
+    "vscode": "^1.110.0"
+  },
+  "categories": [
+    "AI",
+    "Chat"
+  ],
+  "keywords": [
+    "splunk",
+    "mcp",
+    "illinois",
+    "copilot"
+  ],
+  "main": "./extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "configuration": {
+      "title": "Illinois Splunk",
+      "properties": {
+        "illinoisSplunk.mcpUrl": {
+          "type": "string",
+          "default": "",
+          "scope": "application",
+          "description": "Full URL of the Illinois Splunk MCP Server endpoint. The bearer token is kept separately in VS Code secret storage."
+        }
+      }
+    },
+    "commands": [
+      {
+        "command": "illinoisSplunk.setUrl",
+        "title": "Set MCP Server URL",
+        "category": "Illinois Splunk"
+      },
+      {
+        "command": "illinoisSplunk.setToken",
+        "title": "Set MCP Token",
+        "category": "Illinois Splunk"
+      },
+      {
+        "command": "illinoisSplunk.clearToken",
+        "title": "Clear MCP Token",
+        "category": "Illinois Splunk"
+      }
+    ],
+    "mcpServerDefinitionProviders": [
+      {
+        "id": "illinoisSplunk",
+        "label": "Illinois Splunk"
+      }
+    ],
+    "chatSkills": [
+      {
+        "path": "./skills/custom-visualization-builder/SKILL.md"
+      },
+      {
+        "path": "./skills/data-model-and-search-acceleration/SKILL.md"
+      },
+      {
+        "path": "./skills/field-extraction-and-cim-mapping/SKILL.md"
+      },
+      {
+        "path": "./skills/report-authoring-specialist/SKILL.md"
+      },
+      {
+        "path": "./skills/search-performance-optimizer/SKILL.md"
+      },
+      {
+        "path": "./skills/splunk-dashboard-converter/SKILL.md"
+      },
+      {
+        "path": "./skills/splunk-search/SKILL.md"
+      }
+    ]
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "package": "node build.mjs && npx --yes @vscode/vsce package --no-dependencies"
+  }
+}

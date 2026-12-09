@@ -2,6 +2,10 @@
 
 The Illinois Splunk MCP server, set up for VS Code's agent mode. Needs VS Code 1.102 or later with GitHub Copilot Chat.
 
+## Extension (MCP server + skills)
+
+The [Illinois Splunk extension](extension) bundles the MCP server and the seven shared Splunk skills in one install. It prompts for the URL and token itself, so you can skip the manual `mcp.json` steps below. See [extension/README.md](extension/README.md).
+
 ## Install
 
 ### illinois-splunk-mcp
