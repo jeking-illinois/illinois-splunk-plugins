@@ -37,13 +37,13 @@ Each skill is a separate install in both marketplaces. Choose its name in the pl
 | --- | --- |
 | [custom-visualization-builder](plugins/custom-visualization-builder) | Build, package, install, and migrate Splunk dashboard custom visualizations. |
 | [splunk-dashboard-converter](plugins/splunk-dashboard-converter) | Convert classic Simple XML dashboards into Dashboard Studio (v2) dashboards while preserving SPL. |
-| [splunk-search](plugins/splunk-search) | Run bounded read-only Splunk searches through splunkctl. |
+| [splunk-search](plugins/splunk-search) | Run bounded read-only SPL searches through Illinois Splunk MCP. |
 | [data-model-and-search-acceleration](plugins/data-model-and-search-acceleration) | Assess Splunk acceleration readiness and summary health safely |
 | [field-extraction-and-cim-mapping](plugins/field-extraction-and-cim-mapping) | Author and validate Splunk field and CIM mappings |
 | [report-authoring-specialist](plugins/report-authoring-specialist) | Define report contracts and readiness without changes |
 | [search-performance-optimizer](plugins/search-performance-optimizer) | Optimize existing Splunk searches from evidence |
 
-The `splunk-search` skill uses a separately installed and authenticated `splunkctl` CLI for live searches.
+For live searches, install `illinois-splunk-mcp` from this marketplace and connect it to your Splunk account. The `splunk-search` skill uses that connection in both clients.
 
 These skills are distributed under Apache 2.0. Each plugin includes its license and a single `skills/` directory shared by both clients. Source: [Splunk Agent Skills](https://github.com/splunk/splunk-agent-skills/tree/main).
 

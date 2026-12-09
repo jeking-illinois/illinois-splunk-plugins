@@ -28,7 +28,7 @@
     {
       "name": "splunk-search",
       "source": "./plugins/splunk-search",
-      "description": "Run bounded read-only Splunk searches through splunkctl."
+      "description": "Run bounded read-only SPL searches through Illinois Splunk MCP."
     },
     {
       "name": "data-model-and-search-acceleration",

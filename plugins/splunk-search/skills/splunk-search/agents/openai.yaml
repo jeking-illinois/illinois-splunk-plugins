@@ -1,4 +1,4 @@
 interface:
   display_name: "Splunk Search"
-  short_description: "Run bounded read-only Splunk searches through splunkctl."
-  default_prompt: "Use $splunk-search to run a bounded read-only Splunk search through splunkctl and return compact evidence without flooding context."
+  short_description: "Run bounded read-only SPL searches through Illinois Splunk MCP."
+  default_prompt: "Use $splunk-search to run a bounded read-only Splunk search through Illinois Splunk MCP and return compact evidence without flooding context."
