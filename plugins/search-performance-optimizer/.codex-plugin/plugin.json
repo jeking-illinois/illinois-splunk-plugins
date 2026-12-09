@@ -1,0 +1,16 @@
+{
+  "name": "search-performance-optimizer",
+  "version": "0.1.0",
+  "description": "Optimize existing Splunk searches from evidence",
+  "homepage": "https://github.com/splunk/splunk-agent-skills/tree/main",
+  "repository": "https://github.com/jeking-illinois/illinois-splunk-plugins",
+  "license": "Apache-2.0",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Search Performance Optimizer",
+    "shortDescription": "Optimize existing Splunk searches from evidence"
+  },
+  "author": {
+    "name": "jeking-illinois"
+  }
+}

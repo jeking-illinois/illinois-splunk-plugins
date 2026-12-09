@@ -1,11 +1,103 @@
 {
   "name": "illinois-splunk-plugins",
-  "interface": { "displayName": "Illinois Splunk Plugins" },
+  "interface": {
+    "displayName": "Illinois Splunk Plugins"
+  },
   "plugins": [
     {
       "name": "illinois-splunk-mcp",
-      "source": { "source": "local", "path": "./codex/plugins/illinois-splunk-mcp" },
-      "policy": { "installation": "AVAILABLE", "authentication": "ON_USE" },
+      "source": {
+        "source": "local",
+        "path": "./codex/plugins/illinois-splunk-mcp"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_USE"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "custom-visualization-builder",
+      "source": {
+        "source": "local",
+        "path": "./plugins/custom-visualization-builder"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_USE"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "splunk-dashboard-converter",
+      "source": {
+        "source": "local",
+        "path": "./plugins/splunk-dashboard-converter"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_USE"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "splunk-search",
+      "source": {
+        "source": "local",
+        "path": "./plugins/splunk-search"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_USE"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "data-model-and-search-acceleration",
+      "source": {
+        "source": "local",
+        "path": "./plugins/data-model-and-search-acceleration"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_USE"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "field-extraction-and-cim-mapping",
+      "source": {
+        "source": "local",
+        "path": "./plugins/field-extraction-and-cim-mapping"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_USE"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "report-authoring-specialist",
+      "source": {
+        "source": "local",
+        "path": "./plugins/report-authoring-specialist"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_USE"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "search-performance-optimizer",
+      "source": {
+        "source": "local",
+        "path": "./plugins/search-performance-optimizer"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_USE"
+      },
       "category": "Productivity"
     }
   ]

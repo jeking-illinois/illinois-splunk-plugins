@@ -1,0 +1,12 @@
+{
+  "name": "field-extraction-and-cim-mapping",
+  "version": "0.1.0",
+  "description": "Author and validate Splunk field and CIM mappings",
+  "homepage": "https://github.com/splunk/splunk-agent-skills/tree/main",
+  "repository": "https://github.com/jeking-illinois/illinois-splunk-plugins",
+  "license": "Apache-2.0",
+  "skills": "./skills/",
+  "author": {
+    "name": "jeking-illinois"
+  }
+}

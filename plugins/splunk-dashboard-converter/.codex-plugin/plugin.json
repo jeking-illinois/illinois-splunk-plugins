@@ -1,0 +1,16 @@
+{
+  "name": "splunk-dashboard-converter",
+  "version": "0.1.0",
+  "description": "Convert classic Simple XML dashboards into Dashboard Studio (v2) dashboards while preserving SPL.",
+  "homepage": "https://github.com/splunk/splunk-agent-skills/tree/main",
+  "repository": "https://github.com/jeking-illinois/illinois-splunk-plugins",
+  "license": "Apache-2.0",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Splunk Dashboard Converter",
+    "shortDescription": "Convert classic Simple XML dashboards into Dashboard Studio (v2) dashboards while preserving SPL."
+  },
+  "author": {
+    "name": "jeking-illinois"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "report-authoring-specialist",
+  "version": "0.1.0",
+  "description": "Define report contracts and readiness without changes",
+  "homepage": "https://github.com/splunk/splunk-agent-skills/tree/main",
+  "repository": "https://github.com/jeking-illinois/illinois-splunk-plugins",
+  "license": "Apache-2.0",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Report Authoring Specialist",
+    "shortDescription": "Define report contracts and readiness without changes"
+  },
+  "author": {
+    "name": "jeking-illinois"
+  }
+}

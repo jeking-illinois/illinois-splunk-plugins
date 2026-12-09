@@ -1,0 +1,16 @@
+{
+  "name": "custom-visualization-builder",
+  "version": "0.1.0",
+  "description": "Build, package, install, and migrate Splunk dashboard custom visualizations.",
+  "homepage": "https://github.com/splunk/splunk-agent-skills/tree/main",
+  "repository": "https://github.com/jeking-illinois/illinois-splunk-plugins",
+  "license": "Apache-2.0",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Custom Visualization Builder",
+    "shortDescription": "Build, package, install, and migrate Splunk dashboard custom visualizations."
+  },
+  "author": {
+    "name": "jeking-illinois"
+  }
+}

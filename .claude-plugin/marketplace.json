@@ -1,6 +1,8 @@
 {
   "name": "illinois-splunk-plugins",
-  "owner": { "name": "jeking-illinois" },
+  "owner": {
+    "name": "jeking-illinois"
+  },
   "description": "Claude Code plugins for the University of Illinois Splunk Cloud environment and related tooling.",
   "plugins": [
     {
@@ -12,6 +14,41 @@
       "name": "github-mcp",
       "source": "./plugins/github-mcp",
       "description": "Connects to GitHub's hosted MCP server; your personal access token is stored in the OS credential store."
+    },
+    {
+      "name": "custom-visualization-builder",
+      "source": "./plugins/custom-visualization-builder",
+      "description": "Build, package, install, and migrate Splunk dashboard custom visualizations."
+    },
+    {
+      "name": "splunk-dashboard-converter",
+      "source": "./plugins/splunk-dashboard-converter",
+      "description": "Convert classic Simple XML dashboards into Dashboard Studio (v2) dashboards while preserving SPL."
+    },
+    {
+      "name": "splunk-search",
+      "source": "./plugins/splunk-search",
+      "description": "Run bounded read-only Splunk searches through splunkctl."
+    },
+    {
+      "name": "data-model-and-search-acceleration",
+      "source": "./plugins/data-model-and-search-acceleration",
+      "description": "Assess Splunk acceleration readiness and summary health safely"
+    },
+    {
+      "name": "field-extraction-and-cim-mapping",
+      "source": "./plugins/field-extraction-and-cim-mapping",
+      "description": "Author and validate Splunk field and CIM mappings"
+    },
+    {
+      "name": "report-authoring-specialist",
+      "source": "./plugins/report-authoring-specialist",
+      "description": "Define report contracts and readiness without changes"
+    },
+    {
+      "name": "search-performance-optimizer",
+      "source": "./plugins/search-performance-optimizer",
+      "description": "Optimize existing Splunk searches from evidence"
     }
   ]
 }

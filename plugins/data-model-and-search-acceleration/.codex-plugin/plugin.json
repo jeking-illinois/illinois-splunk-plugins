@@ -1,0 +1,16 @@
+{
+  "name": "data-model-and-search-acceleration",
+  "version": "0.1.0",
+  "description": "Assess Splunk acceleration readiness and summary health safely",
+  "homepage": "https://github.com/splunk/splunk-agent-skills/tree/main",
+  "repository": "https://github.com/jeking-illinois/illinois-splunk-plugins",
+  "license": "Apache-2.0",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Data Model and Search Acceleration",
+    "shortDescription": "Assess Splunk acceleration readiness and summary health safely"
+  },
+  "author": {
+    "name": "jeking-illinois"
+  }
+}

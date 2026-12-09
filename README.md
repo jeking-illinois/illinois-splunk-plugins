@@ -1,4 +1,6 @@
-# illinois-splunk-plugins
+# Illinois Splunk Plugins
+
+![Illinois Splunk](plugins/illinois-splunk-mcp/assets/illinois-splunk.png)
 
 A plugin collection for the University of Illinois Splunk Cloud environment.
 
@@ -26,6 +28,24 @@ Then browse with `/plugin`, or install a plugin directly:
 | --- | --- |
 | [illinois-splunk-mcp](plugins/illinois-splunk-mcp) | Connects to the Illinois Splunk Cloud MCP Server. You supply the URL and your token at install time; the token is kept in your OS credential store. |
 | [github-mcp](plugins/github-mcp) | Connects to GitHub's hosted MCP server. You supply a GitHub personal access token at install time; it is kept in your OS credential store. |
+
+## Shared skill plugins
+
+Each skill is a separate install in both marketplaces. Choose its name in the plugin directory, or install it from the command line. For example, install the dashboard converter in Codex with `codex plugin add splunk-dashboard-converter@illinois-splunk-plugins`, or in Claude Code with `/plugin install splunk-dashboard-converter@illinois-splunk-plugins`.
+
+| Plugin | Purpose |
+| --- | --- |
+| [custom-visualization-builder](plugins/custom-visualization-builder) | Build, package, install, and migrate Splunk dashboard custom visualizations. |
+| [splunk-dashboard-converter](plugins/splunk-dashboard-converter) | Convert classic Simple XML dashboards into Dashboard Studio (v2) dashboards while preserving SPL. |
+| [splunk-search](plugins/splunk-search) | Run bounded read-only Splunk searches through splunkctl. |
+| [data-model-and-search-acceleration](plugins/data-model-and-search-acceleration) | Assess Splunk acceleration readiness and summary health safely |
+| [field-extraction-and-cim-mapping](plugins/field-extraction-and-cim-mapping) | Author and validate Splunk field and CIM mappings |
+| [report-authoring-specialist](plugins/report-authoring-specialist) | Define report contracts and readiness without changes |
+| [search-performance-optimizer](plugins/search-performance-optimizer) | Optimize existing Splunk searches from evidence |
+
+The `splunk-search` skill uses a separately installed and authenticated `splunkctl` CLI for live searches.
+
+These skills are distributed under Apache 2.0. Each plugin includes its license and a single `skills/` directory shared by both clients. Source: [Splunk Agent Skills](https://github.com/splunk/splunk-agent-skills/tree/main).
 
 ## VS Code
 

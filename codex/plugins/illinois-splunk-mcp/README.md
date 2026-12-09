@@ -25,14 +25,14 @@ Open a new terminal and run `uv --version`. Once it prints a version number, con
 
    ```powershell
    $codexDir = if ($env:CODEX_HOME) { $env:CODEX_HOME } else { Join-Path $HOME '.codex' }
-   $helper = Join-Path $codexDir 'plugins/cache/illinois-splunk-plugins/illinois-splunk-mcp/0.1.1/splunk_mcp.py'
+   $helper = Join-Path $codexDir 'plugins/cache/illinois-splunk-plugins/illinois-splunk-mcp/0.1.2/splunk_mcp.py'
    uv run --script $helper configure --from-clipboard
    ```
 
    On macOS or Linux, use your shell.
 
    ```sh
-   helper="${CODEX_HOME:-$HOME/.codex}/plugins/cache/illinois-splunk-plugins/illinois-splunk-mcp/0.1.1/splunk_mcp.py"
+   helper="${CODEX_HOME:-$HOME/.codex}/plugins/cache/illinois-splunk-plugins/illinois-splunk-mcp/0.1.2/splunk_mcp.py"
    uv run --script "$helper" configure
    ```
 

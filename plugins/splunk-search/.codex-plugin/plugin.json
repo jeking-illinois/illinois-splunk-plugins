@@ -1,0 +1,16 @@
+{
+  "name": "splunk-search",
+  "version": "0.1.0",
+  "description": "Run bounded read-only Splunk searches through splunkctl.",
+  "homepage": "https://github.com/splunk/splunk-agent-skills/tree/main",
+  "repository": "https://github.com/jeking-illinois/illinois-splunk-plugins",
+  "license": "Apache-2.0",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Splunk Search",
+    "shortDescription": "Run bounded read-only Splunk searches through splunkctl."
+  },
+  "author": {
+    "name": "jeking-illinois"
+  }
+}

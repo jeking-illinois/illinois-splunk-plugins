@@ -1,8 +1,10 @@
 {
   "name": "illinois-splunk-mcp",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Connects to the Illinois Splunk Cloud MCP Server; the bearer token is stored in the OS credential store.",
-  "author": { "name": "jeking-illinois" },
+  "author": {
+    "name": "jeking-illinois"
+  },
   "repository": "https://github.com/jeking-illinois/illinois-splunk-plugins",
   "license": "NCSA",
   "userConfig": {
@@ -19,5 +21,6 @@
       "sensitive": true,
       "required": true
     }
-  }
+  },
+  "icon": "./assets/illinois-splunk-directory.png"
 }
