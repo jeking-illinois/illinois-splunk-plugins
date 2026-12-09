@@ -1,0 +1,39 @@
+{
+  "manifestVersion": 2,
+  "id": "illinois-splunk-mcp",
+  "name": "Illinois Splunk MCP",
+  "version": "0.1.0",
+  "description": "Offers the Illinois Splunk Cloud MCP Server to every agent Orca launches. Your bearer token stays in your OS credential store.",
+  "repository": "https://github.com/jeking-illinois/illinois-splunk-plugins",
+  "license": "NCSA",
+  "engines": {
+    "orca": ">=1.4.276"
+  },
+  "execution": "trusted-worker",
+  "pluginApi": 1,
+  "main": "src/worker.ts",
+  "capabilities": [
+    { "kind": "workspace:read" },
+    { "kind": "workspace:write" },
+    { "kind": "terminal:send" }
+  ],
+  "contributes": {
+    "commands": [
+      { "id": "configure", "title": "Illinois Splunk: Set MCP URL and token" },
+      { "id": "configureFromClipboard", "title": "Illinois Splunk: Set MCP URL and token from clipboard (Windows)" },
+      { "id": "forget", "title": "Illinois Splunk: Forget saved MCP token" }
+    ],
+    "mcpServers": [
+      {
+        "name": "illinois-splunk-mcp",
+        "command": "uv",
+        "args": [
+          "run",
+          "--script",
+          "https://raw.githubusercontent.com/jeking-illinois/illinois-splunk-plugins/b2e86d70fde63cd2bc5dc324ce6ade80a7fffad8/codex/plugins/illinois-splunk-mcp/splunk_mcp.py",
+          "serve"
+        ]
+      }
+    ]
+  }
+}

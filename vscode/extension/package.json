@@ -2,7 +2,7 @@
   "name": "illinois-splunk",
   "displayName": "Illinois Splunk",
   "description": "Illinois Splunk Cloud MCP server and Splunk agent skills for GitHub Copilot Chat.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "publisher": "jeking-illinois",
   "license": "SEE LICENSE IN LICENSE",
   "repository": {
@@ -64,25 +64,39 @@
     ],
     "chatSkills": [
       {
-        "path": "./skills/custom-visualization-builder/SKILL.md"
+        "path": "./skills/custom-visualization-builder/SKILL.md",
+        "name": "custom-visualization-builder",
+        "description": "Build, package, install, and migrate Splunk dashboard custom visualizations."
       },
       {
-        "path": "./skills/data-model-and-search-acceleration/SKILL.md"
+        "path": "./skills/data-model-and-search-acceleration/SKILL.md",
+        "name": "data-model-and-search-acceleration",
+        "description": "Assess Splunk acceleration readiness and summary health safely"
       },
       {
-        "path": "./skills/field-extraction-and-cim-mapping/SKILL.md"
+        "path": "./skills/field-extraction-and-cim-mapping/SKILL.md",
+        "name": "field-extraction-and-cim-mapping",
+        "description": "Author and validate Splunk field and CIM mappings"
       },
       {
-        "path": "./skills/report-authoring-specialist/SKILL.md"
+        "path": "./skills/report-authoring-specialist/SKILL.md",
+        "name": "report-authoring-specialist",
+        "description": "Define report contracts and readiness without changes"
       },
       {
-        "path": "./skills/search-performance-optimizer/SKILL.md"
+        "path": "./skills/search-performance-optimizer/SKILL.md",
+        "name": "search-performance-optimizer",
+        "description": "Optimize existing Splunk searches from evidence"
       },
       {
-        "path": "./skills/splunk-dashboard-converter/SKILL.md"
+        "path": "./skills/splunk-dashboard-converter/SKILL.md",
+        "name": "splunk-dashboard-converter",
+        "description": "Convert classic Simple XML dashboards into Dashboard Studio (v2) dashboards while preserving SPL."
       },
       {
-        "path": "./skills/splunk-search/SKILL.md"
+        "path": "./skills/splunk-search/SKILL.md",
+        "name": "splunk-search",
+        "description": "Run bounded read-only SPL searches through Illinois Splunk MCP."
       }
     ]
   },

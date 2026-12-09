@@ -12,6 +12,12 @@ const outSkills = join(here, 'skills');
 
 rmSync(outSkills, { recursive: true, force: true });
 
+// Short descriptions for the extension's Features → Chat Skills table.
+// (VS Code marks chatSkills name/description as deprecated, but still displays them;
+// Copilot itself reads name/description from each SKILL.md.)
+const marketplace = JSON.parse(readFileSync(join(repo, '.claude-plugin', 'marketplace.json'), 'utf8'));
+const shortDescriptions = Object.fromEntries(marketplace.plugins.map((p) => [p.name, p.description]));
+
 const skills = [];
 for (const plugin of readdirSync(pluginsDir).sort()) {
   const skillsDir = join(pluginsDir, plugin, 'skills');
@@ -26,7 +32,9 @@ for (const plugin of readdirSync(pluginsDir).sort()) {
     cpSync(src, dest, { recursive: true });
     const license = join(pluginsDir, plugin, 'LICENSE');
     if (existsSync(license)) cpSync(license, join(dest, 'LICENSE'));
-    skills.push({ path: `./skills/${skill}/SKILL.md` });
+    const description = shortDescriptions[plugin] ?? shortDescriptions[skill];
+    if (!description) throw new Error(`No marketplace description for plugin "${plugin}"`);
+    skills.push({ path: `./skills/${skill}/SKILL.md`, name: skill, description });
   }
 }
 
