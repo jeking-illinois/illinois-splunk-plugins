@@ -4,7 +4,7 @@ A plugin collection for the University of Illinois Splunk Cloud environment.
 
 ## ChatGPT desktop (Codex)
 
-Add `jeking-illinois/illinois-splunk-plugins` as a marketplace, then select **Illinois Splunk Plugins → Illinois Splunk MCP**. Follow the [one-time credential setup](codex/plugins/illinois-splunk-mcp/README.md) to connect.
+First [install uv](codex/plugins/illinois-splunk-mcp/README.md#install-uv). Add `jeking-illinois/illinois-splunk-plugins` as a marketplace, then select **Illinois Splunk Plugins → Illinois Splunk MCP**. Follow the [one-time credential setup](codex/plugins/illinois-splunk-mcp/README.md#install) to connect.
 
 ## Claude Code
 

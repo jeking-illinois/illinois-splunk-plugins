@@ -1,6 +1,22 @@
 # Illinois Splunk MCP for ChatGPT desktop (Codex)
 
-Use your own Splunk permissions to connect to the Illinois Splunk Cloud MCP Server. You need the HTTPS endpoint and your personal bearer token from your Splunk administrator, plus [uv](https://docs.astral.sh/uv/getting-started/installation/) on the desktop app's PATH.
+Use your own Splunk permissions to connect to the Illinois Splunk Cloud MCP Server. Get the HTTPS endpoint and your personal bearer token from your Splunk administrator. The plugin uses `uv` to run its connection helper.
+
+## Install uv
+
+**Windows:** Open PowerShell and install `uv` with WinGet.
+
+```powershell
+winget install --id astral-sh.uv -e
+```
+
+**macOS or Linux:** Open a terminal and run Astral’s installer.
+
+```sh
+curl -LsSf https://astral.sh/uv/install.sh | sh
+```
+
+Open a new terminal and run `uv --version`. Once it prints a version number, continue with the plugin installation. For other installation methods, see [Astral’s uv installation guide](https://docs.astral.sh/uv/getting-started/installation/).
 
 ## Install
 
