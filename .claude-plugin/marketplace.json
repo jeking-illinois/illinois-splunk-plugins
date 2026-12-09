@@ -11,11 +11,6 @@
       "description": "Connects to the Illinois Splunk Cloud MCP Server; the bearer token is stored in the OS credential store."
     },
     {
-      "name": "github-mcp",
-      "source": "./plugins/github-mcp",
-      "description": "Connects to GitHub's hosted MCP server; your personal access token is stored in the OS credential store."
-    },
-    {
       "name": "custom-visualization-builder",
       "source": "./plugins/custom-visualization-builder",
       "description": "Build, package, install, and migrate Splunk dashboard custom visualizations."

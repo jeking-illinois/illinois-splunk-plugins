@@ -1,6 +1,6 @@
 # VS Code (GitHub Copilot Chat)
 
-The same MCP servers as the Claude Code plugins, set up for VS Code's agent mode. Needs VS Code 1.102 or later with GitHub Copilot Chat.
+The Illinois Splunk MCP server, set up for VS Code's agent mode. Needs VS Code 1.102 or later with GitHub Copilot Chat.
 
 ## Install
 
@@ -13,13 +13,9 @@ The same MCP servers as the Claude Code plugins, set up for VS Code's agent mode
 
 The URL is not secret, but keep it out of shared repositories anyway; the token never goes in the file.
 
-### github
-
-[Install in VS Code](https://vscode.dev/redirect/mcp/install?name=github&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fapi.githubcopilot.com%2Fmcp%2F%22%7D), or use the `github` entry in [mcp.json](mcp.json). No token needed; VS Code signs in with your GitHub account (OAuth).
-
 ## Use
 
-Open Copilot Chat, switch to **Agent** mode, and the servers' tools appear in the tools picker. **MCP: List Servers** in the Command Palette shows their status.
+Open Copilot Chat, switch to **Agent** mode, and the server's tools appear in the tools picker. **MCP: List Servers** in the Command Palette shows its status.
 
 ## Change the token
 

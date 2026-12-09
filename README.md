@@ -27,7 +27,12 @@ Then browse with `/plugin`, or install a plugin directly:
 | Plugin | What it does |
 | --- | --- |
 | [illinois-splunk-mcp](plugins/illinois-splunk-mcp) | Connects to the Illinois Splunk Cloud MCP Server. You supply the URL and your token at install time; the token is kept in your OS credential store. |
-| [github-mcp](plugins/github-mcp) | Connects to GitHub's hosted MCP server. You supply a GitHub personal access token at install time; it is kept in your OS credential store. |
+
+Claude Code displays the marketplace name and plugin descriptions. The Illinois MCP plugin also declares a [directory icon](plugins/illinois-splunk-mcp/assets/illinois-splunk-directory.png) for an Anthropic directory listing. The Claude Code marketplace browser has no custom icon or color setting. [Anthropic plugin reference](https://code.claude.com/docs/en/plugins-reference#directory-listing-fields)
+
+## Microsoft 365 Copilot
+
+In **Plugins → Add → Upload**, choose the [Illinois Splunk skills ZIP](https://github.com/jeking-illinois/illinois-splunk-plugins/raw/refs/heads/main/m365/illinois-splunk-upload.zip). It bundles the seven skills below. For branded tenant distribution and live Splunk searches, see the [Microsoft 365 setup guide](m365/README.md).
 
 ## Shared skill plugins
 
@@ -49,6 +54,6 @@ These skills are distributed under Apache 2.0. Each plugin includes its license 
 
 ## VS Code
 
-The same MCP servers are available for GitHub Copilot Chat in VS Code; see [vscode/](vscode). Tokens go into VS Code's secret storage.
+The Illinois Splunk MCP server is available for GitHub Copilot Chat in VS Code; see [vscode/](vscode). Tokens go into VS Code's secret storage.
 
 The Illinois Splunk endpoint and user credentials stay outside this repository.
