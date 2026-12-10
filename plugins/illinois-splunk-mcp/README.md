@@ -1,6 +1,8 @@
 # illinois-splunk-mcp
 
-Connects Claude Code to the Illinois Splunk Cloud MCP Server over HTTP. The server URL and your bearer token are collected as plugin settings when the plugin is enabled and stay on your machine; neither is stored in this repository. The token is marked `sensitive`, so Claude Code keeps it in your operating system's secure credential store rather than in `settings.json` or `.mcp.json`.
+Connects Claude Code to the Illinois Splunk Cloud MCP Server and adds seven Splunk skills, in one install.
+
+The server URL and your bearer token are collected as plugin settings when you install the plugin. Neither is stored in this repository. The token is marked `sensitive`, so Claude Code keeps it in your OS credential store rather than in `settings.json` or `.mcp.json`.
 
 ## Install
 
@@ -11,7 +13,25 @@ In a Claude Code session:
 /plugin install illinois-splunk-mcp@illinois-splunk-plugins
 ```
 
-Claude Code prompts for the server URL and your token. Restart Claude Code, and the server's tools appear under `illinois-splunk-mcp`.
+Claude Code asks for the server URL and your token. Paste the token by itself, without `Bearer `; the plugin adds that. Then restart Claude Code. The server's tools appear under `illinois-splunk-mcp`.
+
+## Skills
+
+The plugin includes these skills:
+
+| Skill | What it does |
+| --- | --- |
+| splunk-search | Runs bounded read-only SPL searches through the MCP server. |
+| splunk-dashboard-converter | Converts classic Simple XML dashboards to Dashboard Studio, preserving SPL. |
+| custom-visualization-builder | Builds, packages, installs, and migrates dashboard custom visualizations. |
+| search-performance-optimizer | Optimizes an existing search from evidence. |
+| field-extraction-and-cim-mapping | Authors and validates field extractions and CIM mappings. |
+| data-model-and-search-acceleration | Assesses acceleration readiness and summary health. |
+| report-authoring-specialist | Defines report contracts and readiness without changing anything. |
+
+If you installed any of these as separate plugins from this marketplace, uninstall them, for example `/plugin uninstall splunk-search@illinois-splunk-plugins`. Otherwise Claude Code loads each skill twice.
+
+The skills are Apache 2.0, adapted from [Splunk Agent Skills](https://github.com/splunk/splunk-agent-skills); each skill folder includes its license.
 
 ## Change the URL or token
 
@@ -19,7 +39,18 @@ Claude Code prompts for the server URL and your token. Restart Claude Code, and 
 /plugin configure illinois-splunk-mcp@illinois-splunk-plugins
 ```
 
-Restart Claude Code afterwards.
+Then run `/mcp` to reconnect, or restart Claude Code.
+
+## Update
+
+```
+/plugin marketplace update illinois-splunk-plugins
+```
+
+## Troubleshooting
+
+- **"rejected the Authorization header" or HTTP 401:** Splunk rejected the token. Check that you pasted only the token, with no `Bearer ` and no spaces. If it's correct, it may be revoked or expired; get a new one, then run `/plugin configure`.
+- **No Splunk tools after changing the token:** Claude Code connects with the token it had at startup. Run `/mcp` to reconnect.
 
 ## Uninstall
 
@@ -28,3 +59,7 @@ Restart Claude Code afterwards.
 ```
 
 Uninstalling from the last scope also deletes the stored token.
+
+## For maintainers
+
+The skills in `skills/` are copies of the ones in `plugins/<skill>/skills/`. After changing a skill, run `node scripts/sync-mcp-skills.mjs` from the repository root and commit the result. `node scripts/sync-mcp-skills.mjs --check` fails if the copies are out of date.

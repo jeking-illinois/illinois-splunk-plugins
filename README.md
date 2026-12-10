@@ -18,7 +18,7 @@ Every client below keeps the token in your OS credential store (Windows Credenti
 | Client | What you install | Guide |
 | --- | --- | --- |
 | VS Code (GitHub Copilot Chat) | One extension: the MCP server plus all seven skills | [Install the extension](vscode/extension/README.md) |
-| Claude Code | The `illinois-splunk-mcp` plugin, plus any skills you want | [Claude Code](#claude-code) |
+| Claude Code | One plugin: the MCP server plus all seven skills | [Claude Code](#claude-code) |
 | ChatGPT desktop / Codex | The `illinois-splunk-mcp` plugin, plus any skills you want | [Codex](#chatgpt-desktop--codex) |
 | Orca | One plugin that gives the MCP server to every agent Orca launches | [Orca](#orca) |
 
@@ -34,14 +34,14 @@ Every client below keeps the token in your OS credential store (Windows Credenti
 
 ## Claude Code
 
-In a Claude Code session, add the marketplace and install the MCP plugin:
+In a Claude Code session, add the marketplace and install the plugin. It includes the MCP server and all seven skills:
 
 ```
 /plugin marketplace add jeking-illinois/illinois-splunk-plugins
 /plugin install illinois-splunk-mcp@illinois-splunk-plugins
 ```
 
-Claude Code asks for the URL and token, then restart it. See the [plugin guide](plugins/illinois-splunk-mcp/README.md) to change the token or uninstall. Add skills with `/plugin install <skill>@illinois-splunk-plugins`.
+Claude Code asks for the URL and token; paste the token without `Bearer `. Then restart Claude Code. See the [plugin guide](plugins/illinois-splunk-mcp/README.md) to change the token, troubleshoot, or uninstall. If you installed skills separately before, uninstall them so they don't load twice.
 
 ## ChatGPT desktop / Codex
 
@@ -68,7 +68,7 @@ If the plugin page says "Couldn't read its access" and **Install & enable** is g
 
 ## Skills
 
-Claude Code and Codex install each skill separately. The VS Code extension includes all of them.
+The Claude Code plugin and the VS Code extension include all of them. Codex installs each skill separately.
 
 | Skill | What it does |
 | --- | --- |

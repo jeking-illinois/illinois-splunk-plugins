@@ -8,7 +8,7 @@
     {
       "name": "illinois-splunk-mcp",
       "source": "./plugins/illinois-splunk-mcp",
-      "description": "Connects to the Illinois Splunk Cloud MCP Server; the bearer token is stored in the OS credential store."
+      "description": "Connects to the Illinois Splunk Cloud MCP Server and adds seven Splunk skills; the bearer token is stored in the OS credential store."
     },
     {
       "name": "custom-visualization-builder",
