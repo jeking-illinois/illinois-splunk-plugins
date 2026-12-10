@@ -17,6 +17,47 @@
       ],
       "releases": [
         {
+          "version": "0.1.2",
+          "commit": "5988df4c90062742be419355061d85c96cb1fcca",
+          "contentHash": "d2ad953bbd1643874e2acc55bc1017848bd0efbf6ca0f5669375d7a1a315b015",
+          "execution": "trusted-worker",
+          "minimumOrca": "1.4.276",
+          "name": "Illinois Splunk MCP",
+          "contributes": [
+            {
+              "kind": "commands",
+              "name": "Illinois Splunk: Set MCP URL and token"
+            },
+            {
+              "kind": "commands",
+              "name": "Illinois Splunk: Set MCP URL and token from clipboard (Windows)"
+            },
+            {
+              "kind": "commands",
+              "name": "Illinois Splunk: Forget saved MCP token"
+            },
+            {
+              "kind": "mcpServers",
+              "name": "illinois-splunk-mcp",
+              "detail": "uv run --script https://raw.githubusercontent.com/jeking-illinois/illinois-splunk-plugins/b2e86d70fde63cd2bc5dc324ce6ade80a7fffad8/codex/plugins/illinois-splun…"
+            }
+          ],
+          "capabilities": [
+            "workspace:read",
+            "workspace:write",
+            "terminal:send"
+          ],
+          "images": {
+            "icon": {
+              "path": "orca/illinois-splunk-mcp/assets/illinois-splunk.png",
+              "alt": "Illinois Splunk MCP",
+              "sha256": "070c73c03969ba913665995e4d2d07541e34069f9635bc5a8460bd63dfbfa1bc",
+              "width": 512,
+              "height": 512
+            }
+          }
+        },
+        {
           "version": "0.1.1",
           "commit": "e093a228db40aea23ec6b5a597f2a491bd3484a8",
           "contentHash": "b62d85aa2672e18c2990d6fca358773221fecf7005ba8d54e2fce45a297072b1",
