@@ -64,7 +64,7 @@ Add skills with `codex plugin add <skill>@illinois-splunk-plugins`.
 3. In a workspace, run **Illinois Splunk: Set MCP URL and token** from the command palette.
 4. Start a new agent session.
 
-See the [Orca plugin guide](orca/illinois-splunk-mcp/README.md) for the CLI install and how it works. Don't use Orca's **Install plugin → Git URL** with this repository: it can't install a plugin from a subfolder.
+If the plugin page says "Couldn't read its access" and **Install & enable** is greyed out, the catalog wasn't added. Run `orca plugin catalog add jeking-illinois/illinois-splunk-plugins`, approve it, then click **Retry**. See the [Orca plugin guide](orca/illinois-splunk-mcp/README.md) for the CLI install, troubleshooting, and how it works. Don't use Orca's **Install plugin → Git URL** with this repository: it can't install a plugin from a subfolder.
 
 ## Skills
 

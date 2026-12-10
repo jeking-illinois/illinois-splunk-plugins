@@ -41,6 +41,12 @@ Start a new agent session to connect. **Illinois Splunk: Forget saved MCP token*
 
 The credential is shared with the [Codex plugin](../../codex/plugins/illinois-splunk-mcp), so if you already set that up, there's nothing to do here.
 
+## Troubleshooting
+
+- **"Couldn't read its access" and a greyed-out Install & enable button:** Orca hasn't added this repository's catalog. Check with `orca plugin catalog list`; it should list **Illinois Splunk Plugins**. If it doesn't, add it with the CLI step above, then click **Retry** on the plugin page.
+- **No icon on the listing:** Orca may be showing an older copy of the catalog. Run `orca plugin catalog add jeking-illinois/illinois-splunk-plugins` again; for a catalog that's already added, that only refreshes it.
+- **Agents don't get the Splunk tools:** check that [uv](../../codex/plugins/illinois-splunk-mcp/README.md#install-uv) is installed and that you've set your token, then start a new agent session.
+
 ## How it works
 
 Orca plugin MCP servers can't carry an `Authorization` header, so the plugin starts a local stdio server instead:
