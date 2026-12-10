@@ -2,9 +2,14 @@
   "manifestVersion": 2,
   "id": "illinois-splunk-mcp",
   "name": "Illinois Splunk MCP",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Offers the Illinois Splunk Cloud MCP Server to every agent Orca launches. Your bearer token stays in your OS credential store.",
+  "author": {
+    "name": "jeking-illinois",
+    "url": "https://github.com/jeking-illinois"
+  },
   "repository": "https://github.com/jeking-illinois/illinois-splunk-plugins",
+  "icon": "assets/illinois-splunk.png",
   "license": "NCSA",
   "engines": {
     "orca": ">=1.4.276"
