@@ -39,7 +39,7 @@ for (const plugin of readdirSync(pluginsDir).sort()) {
 }
 
 cpSync(join(repo, 'LICENSE'), join(here, 'LICENSE'));
-cpSync(join(pluginsDir, 'illinois-splunk-mcp', 'assets', 'illinois-splunk.png'), join(here, 'icon.png'));
+cpSync(join(pluginsDir, 'illinois-splunk-mcp', 'assets', 'illinois-splunk-directory.png'), join(here, 'icon.png'));
 
 const pkgPath = join(here, 'package.json');
 const pkg = JSON.parse(readFileSync(pkgPath, 'utf8'));

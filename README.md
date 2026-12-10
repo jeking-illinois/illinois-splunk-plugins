@@ -2,78 +2,91 @@
 
 ![Illinois Splunk](plugins/illinois-splunk-mcp/assets/illinois-splunk.png)
 
-A plugin collection for the University of Illinois Splunk Cloud environment.
+Connect your AI coding assistant to the University of Illinois Splunk Cloud MCP Server, and add Splunk skills for searching, dashboards, reports, and field mappings.
 
-## ChatGPT desktop (Codex)
+## Before you start
 
-First [install uv](codex/plugins/illinois-splunk-mcp/README.md#install-uv). Add `jeking-illinois/illinois-splunk-plugins` as a marketplace, then select **Illinois Splunk Plugins → Illinois Splunk MCP**. Follow the [one-time credential setup](codex/plugins/illinois-splunk-mcp/README.md#install) to connect.
+You need two things from your Splunk administrator:
 
-## Claude Code
+- **The Illinois Splunk MCP Server URL.** It isn't published in this repository.
+- **A personal Splunk bearer token.** The assistant gets exactly the Splunk access your account has.
 
-In a Claude Code session:
+Every client below keeps the token in your OS credential store (Windows Credential Manager, macOS Keychain, or Linux Secret Service). It is never written to a settings file.
 
-```
-/plugin marketplace add jeking-illinois/illinois-splunk-plugins
-```
+## Pick your client
 
-Then browse with `/plugin`, or install a plugin directly:
-
-```
-/plugin install illinois-splunk-mcp@illinois-splunk-plugins
-```
-
-### Claude Code plugins
-
-| Plugin | What it does |
-| --- | --- |
-| [illinois-splunk-mcp](plugins/illinois-splunk-mcp) | Connects to the Illinois Splunk Cloud MCP Server. You supply the URL and your token at install time; the token is kept in your OS credential store. |
-
-Claude Code displays the marketplace name and plugin descriptions. The Illinois MCP plugin also declares a [directory icon](plugins/illinois-splunk-mcp/assets/illinois-splunk-directory.png) for an Anthropic directory listing. The Claude Code marketplace browser has no custom icon or color setting. [Anthropic plugin reference](https://code.claude.com/docs/en/plugins-reference#directory-listing-fields)
-
-## Shared skill plugins
-
-Each skill is a separate install in both marketplaces. Choose its name in the plugin directory, or install it from the command line. For example, install the dashboard converter in Codex with `codex plugin add splunk-dashboard-converter@illinois-splunk-plugins`, or in Claude Code with `/plugin install splunk-dashboard-converter@illinois-splunk-plugins`.
-
-| Plugin | Purpose |
-| --- | --- |
-| [custom-visualization-builder](plugins/custom-visualization-builder) | Build, package, install, and migrate Splunk dashboard custom visualizations. |
-| [splunk-dashboard-converter](plugins/splunk-dashboard-converter) | Convert classic Simple XML dashboards into Dashboard Studio (v2) dashboards while preserving SPL. |
-| [splunk-search](plugins/splunk-search) | Run bounded read-only SPL searches through Illinois Splunk MCP. |
-| [data-model-and-search-acceleration](plugins/data-model-and-search-acceleration) | Assess Splunk acceleration readiness and summary health safely |
-| [field-extraction-and-cim-mapping](plugins/field-extraction-and-cim-mapping) | Author and validate Splunk field and CIM mappings |
-| [report-authoring-specialist](plugins/report-authoring-specialist) | Define report contracts and readiness without changes |
-| [search-performance-optimizer](plugins/search-performance-optimizer) | Optimize existing Splunk searches from evidence |
-
-For live searches, install `illinois-splunk-mcp` from this marketplace and connect it to your Splunk account. The `splunk-search` skill uses that connection in both clients.
-
-These skills are distributed under Apache 2.0. Each plugin includes its license and a single `skills/` directory shared by both clients. Source: [Splunk Agent Skills](https://github.com/splunk/splunk-agent-skills/tree/main).
-
-## Orca
-
-The [Orca plugin](orca/illinois-splunk-mcp) offers the Illinois Splunk MCP server to every agent Orca launches. This repository is also an Orca plugin catalog ([orca-catalog.json](orca-catalog.json)).
-
-1. [Install uv](codex/plugins/illinois-splunk-mcp/README.md#install-uv).
-2. Install the plugin from this repository's catalog. Choose one:
-   - **Install link:** run this in PowerShell, or paste the link into your browser's address bar. Orca asks you to add the catalog, then shows the plugin for you to install and approve.
-
-     ```powershell
-     Start-Process "orca://plugins/jeking-illinois.illinois-splunk-mcp?catalog=https://github.com/jeking-illinois/illinois-splunk-plugins.git"
-     ```
-
-   - **CLI:** run each command, then re-run it with the `--approve <fingerprint>` it prints.
-
-     ```
-     orca plugin catalog add jeking-illinois/illinois-splunk-plugins
-     orca plugin install jeking-illinois.illinois-splunk-mcp
-     ```
-
-   Don't use **Install plugin → Git URL** with this repository's URL. That dialog installs only a plugin at the repository root, and this plugin is in `orca/illinois-splunk-mcp`.
-
-3. In a workspace, run **Illinois Splunk: Set MCP URL and token** from the command palette. The token is saved to your OS credential store (shared with the Codex plugin).
-4. Start a new agent session.
+| Client | What you install | Guide |
+| --- | --- | --- |
+| VS Code (GitHub Copilot Chat) | One extension: the MCP server plus all seven skills | [Install the extension](vscode/extension/README.md) |
+| Claude Code | The `illinois-splunk-mcp` plugin, plus any skills you want | [Claude Code](#claude-code) |
+| ChatGPT desktop / Codex | The `illinois-splunk-mcp` plugin, plus any skills you want | [Codex](#chatgpt-desktop--codex) |
+| Orca | One plugin that gives the MCP server to every agent Orca launches | [Orca](#orca) |
 
 ## VS Code
 
-The Illinois Splunk MCP server is available for GitHub Copilot Chat in VS Code; see [vscode/](vscode). Tokens go into VS Code's secret storage.
+1. Download [illinois-splunk.vsix](https://github.com/jeking-illinois/illinois-splunk-plugins/releases/latest/download/illinois-splunk.vsix).
+2. In VS Code, run **Extensions: Install from VSIX...** from the Command Palette and choose the file.
+3. Follow the [setup steps](vscode/extension/README.md#set-up): set the URL, start the server, and paste your token.
 
-The Illinois Splunk endpoint and user credentials stay outside this repository.
+## Claude Code
+
+In a Claude Code session, add the marketplace and install the MCP plugin:
+
+```
+/plugin marketplace add jeking-illinois/illinois-splunk-plugins
+/plugin install illinois-splunk-mcp@illinois-splunk-plugins
+```
+
+Claude Code asks for the URL and token, then restart it. See the [plugin guide](plugins/illinois-splunk-mcp/README.md) to change the token or uninstall. Add skills with `/plugin install <skill>@illinois-splunk-plugins`.
+
+## ChatGPT desktop / Codex
+
+1. [Install uv](codex/plugins/illinois-splunk-mcp/README.md#install-uv).
+2. In the plugin directory, add `jeking-illinois/illinois-splunk-plugins` as a marketplace, then install **Illinois Splunk Plugins → Illinois Splunk MCP**.
+3. Run the [one-time credential setup](codex/plugins/illinois-splunk-mcp/README.md#install) in your own terminal.
+
+Add skills with `codex plugin add <skill>@illinois-splunk-plugins`.
+
+## Orca
+
+1. [Install uv](codex/plugins/illinois-splunk-mcp/README.md#install-uv).
+2. Install the plugin from this repository's Orca catalog. Run this in PowerShell, or paste the `orca://` link into your browser's address bar:
+
+   ```powershell
+   Start-Process "orca://plugins/jeking-illinois.illinois-splunk-mcp?catalog=https://github.com/jeking-illinois/illinois-splunk-plugins.git"
+   ```
+
+   Orca asks you to add the catalog, then to install and approve the plugin.
+3. In a workspace, run **Illinois Splunk: Set MCP URL and token** from the command palette.
+4. Start a new agent session.
+
+See the [Orca plugin guide](orca/illinois-splunk-mcp/README.md) for the CLI install and how it works. Don't use Orca's **Install plugin → Git URL** with this repository: it can't install a plugin from a subfolder.
+
+## Skills
+
+Claude Code and Codex install each skill separately. The VS Code extension includes all of them.
+
+| Skill | What it does |
+| --- | --- |
+| [splunk-search](plugins/splunk-search) | Runs bounded read-only SPL searches through the MCP server. |
+| [splunk-dashboard-converter](plugins/splunk-dashboard-converter) | Converts classic Simple XML dashboards to Dashboard Studio, preserving SPL. |
+| [custom-visualization-builder](plugins/custom-visualization-builder) | Builds, packages, installs, and migrates dashboard custom visualizations. |
+| [search-performance-optimizer](plugins/search-performance-optimizer) | Optimizes an existing search from evidence. |
+| [field-extraction-and-cim-mapping](plugins/field-extraction-and-cim-mapping) | Authors and validates field extractions and CIM mappings. |
+| [data-model-and-search-acceleration](plugins/data-model-and-search-acceleration) | Assesses acceleration readiness and summary health. |
+| [report-authoring-specialist](plugins/report-authoring-specialist) | Defines report contracts and readiness without changing anything. |
+
+`splunk-search` needs the MCP server for live results; the others also work offline from what you paste in.
+
+## Repository layout
+
+| Path | Contents |
+| --- | --- |
+| [plugins/](plugins) | Claude Code MCP plugin and the shared skill plugins (Claude Code and Codex) |
+| [codex/](codex) | Codex MCP plugin and its credential helper |
+| [orca/](orca) and [orca-catalog.json](orca-catalog.json) | Orca plugin and catalog |
+| [vscode/](vscode) | VS Code extension source, build, and [release process](vscode/README.md) |
+
+## License
+
+Plugin and extension code: [University of Illinois/NCSA Open Source License](LICENSE). Skills: Apache 2.0, adapted from [Splunk Agent Skills](https://github.com/splunk/splunk-agent-skills); each skill plugin includes its license.

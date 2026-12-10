@@ -1,35 +1,65 @@
 # Illinois Splunk for VS Code
 
-Adds the Illinois Splunk Cloud MCP server and the shared Splunk agent skills to GitHub Copilot Chat in VS Code.
+Connects GitHub Copilot Chat to the University of Illinois Splunk Cloud MCP Server and adds seven Splunk agent skills. Copilot can then search Splunk and work with dashboards, reports, and field mappings, using your own Splunk permissions.
 
-## Setup
+**Requirements:** VS Code 1.110 or later and GitHub Copilot Chat. You'll also need the Illinois Splunk MCP Server URL and a personal Splunk bearer token; ask your Splunk administrator for both.
 
-1. Install the extension (see [Install](#install)).
-2. Run **Illinois Splunk: Set MCP Server URL** from the Command Palette and paste the Illinois Splunk MCP Server URL.
-3. Start the server: **MCP: List Servers** → **Illinois Splunk MCP** → **Start Server**. Paste your bearer token when prompted.
+## Install
 
-The URL is saved as the user setting `illinoisSplunk.mcpUrl`. The token is kept in VS Code secret storage (your OS credential store) and never written to settings files. Neither is part of this extension.
+1. Download [illinois-splunk.vsix](https://github.com/jeking-illinois/illinois-splunk-plugins/releases/latest/download/illinois-splunk.vsix).
+2. In VS Code, open the Command Palette, run **Extensions: Install from VSIX...**, and choose the file. Or, from a terminal:
 
-## Skills
+   ```
+   code --install-extension illinois-splunk.vsix
+   ```
 
-The extension contributes these skills to Copilot Chat: custom-visualization-builder, data-model-and-search-acceleration, field-extraction-and-cim-mapping, report-authoring-specialist, search-performance-optimizer, splunk-dashboard-converter, splunk-search.
+## Set up
+
+1. When the extension starts, it asks for the MCP Server URL. Choose **Set URL** and paste it. (You can also run **Illinois Splunk: Set MCP Server URL** from the Command Palette at any time.)
+2. Run **MCP: List Servers**, select **Illinois Splunk MCP**, and choose **Start Server**.
+3. Paste your bearer token when asked. The token by itself, `Bearer <token>`, and `Authorization: Bearer <token>` all work.
+4. Open Copilot Chat in **Agent** mode. Ask, for example, "List the Splunk indexes I can search."
+
+The URL is saved as the user setting `illinoisSplunk.mcpUrl`. The token goes into VS Code secret storage, which uses your OS credential store, and is never written to a settings file.
 
 ## Commands
 
 | Command | What it does |
 | --- | --- |
-| Illinois Splunk: Set MCP Server URL | Saves the server URL. |
+| Illinois Splunk: Set MCP Server URL | Saves or changes the server URL. |
 | Illinois Splunk: Set MCP Token | Saves or replaces the token. |
-| Illinois Splunk: Clear MCP Token | Removes the stored token. |
+| Illinois Splunk: Clear MCP Token | Deletes the saved token. |
 
-## Install
+After changing the URL or token, restart the server: **MCP: List Servers** → **Illinois Splunk MCP** → **Restart Server**.
 
-Download the `.vsix` from the repository's releases, then in VS Code: Extensions view → **…** → **Install from VSIX…**. Or from a terminal: `code --install-extension illinois-splunk-<version>.vsix`.
+## Skills
 
-## Build
+Copilot Chat can use these skills:
 
-From this folder: `npm run package`. It copies the skills from `../../plugins`, then builds `illinois-splunk-<version>.vsix`.
+| Skill | What it does |
+| --- | --- |
+| splunk-search | Runs bounded read-only SPL searches through the MCP server. |
+| splunk-dashboard-converter | Converts classic Simple XML dashboards to Dashboard Studio, preserving SPL. |
+| custom-visualization-builder | Builds, packages, installs, and migrates dashboard custom visualizations. |
+| search-performance-optimizer | Optimizes an existing search from evidence. |
+| field-extraction-and-cim-mapping | Authors and validates field extractions and CIM mappings. |
+| data-model-and-search-acceleration | Assesses acceleration readiness and summary health. |
+| report-authoring-specialist | Defines report contracts and readiness without changing anything. |
+
+## Troubleshooting
+
+- **No Illinois Splunk MCP in MCP: List Servers:** the URL isn't set. Run **Illinois Splunk: Set MCP Server URL**.
+- **The server starts but returns 401 or 403:** the token is wrong or expired. Run **Illinois Splunk: Set MCP Token**, then restart the server.
+- **No Splunk tools in Copilot Chat:** switch Chat to **Agent** mode and check that the server's tools are turned on in the tools picker.
+
+## Uninstall
+
+Run **Illinois Splunk: Clear MCP Token** first, then uninstall the extension from the Extensions view. Uninstalling alone leaves the token in secret storage.
+
+## Other editors and agents
+
+The same server and skills are available for Claude Code, Codex, and Orca from the [Illinois Splunk Plugins repository](https://github.com/jeking-illinois/illinois-splunk-plugins#readme).
 
 ## License
 
-Extension code: University of Illinois/NCSA Open Source License. Bundled skills: Apache 2.0, from [Splunk Agent Skills](https://github.com/splunk/splunk-agent-skills); each skill folder includes its license.
+Extension code: [University of Illinois/NCSA Open Source License](https://github.com/jeking-illinois/illinois-splunk-plugins/blob/main/LICENSE). Bundled skills: Apache 2.0, from [Splunk Agent Skills](https://github.com/splunk/splunk-agent-skills); each skill folder includes its license.

@@ -2,14 +2,24 @@
   "name": "illinois-splunk",
   "displayName": "Illinois Splunk",
   "description": "Illinois Splunk Cloud MCP server and Splunk agent skills for GitHub Copilot Chat.",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "publisher": "jeking-illinois",
   "license": "SEE LICENSE IN LICENSE",
   "repository": {
     "type": "git",
-    "url": "https://github.com/jeking-illinois/illinois-splunk-plugins"
+    "url": "https://github.com/jeking-illinois/illinois-splunk-plugins",
+    "directory": "vscode/extension"
+  },
+  "homepage": "https://github.com/jeking-illinois/illinois-splunk-plugins/tree/main/vscode/extension#readme",
+  "bugs": {
+    "url": "https://github.com/jeking-illinois/illinois-splunk-plugins/issues"
   },
   "icon": "icon.png",
+  "galleryBanner": {
+    "color": "#13294B",
+    "theme": "dark"
+  },
+  "pricing": "Free",
   "engines": {
     "vscode": "^1.110.0"
   },

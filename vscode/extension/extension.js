@@ -32,11 +32,16 @@ function activate(context) {
       prompt: "Bearer token (stored in VS Code secret storage)",
       password: true,
       ignoreFocusOut: true,
-      validateInput: (v) => (v.trim() ? null : 'Token is required'),
+      validateInput: (v) => (normalizeToken(v) ? null : 'Token is required'),
     });
     if (token === undefined) return undefined;
-    await context.secrets.store(TOKEN_KEY, token.trim());
-    return token.trim();
+    await context.secrets.store(TOKEN_KEY, normalizeToken(token));
+    return normalizeToken(token);
+  }
+
+  // Accepts a bare token, "Bearer <token>", or a full "Authorization: Bearer <token>" header.
+  function normalizeToken(value) {
+    return value.trim().replace(/^authorization:\s*/i, '').replace(/^bearer(\s+|$)/i, '').trim();
   }
 
   function definition(url, token) {
