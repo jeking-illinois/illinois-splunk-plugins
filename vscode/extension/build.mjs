@@ -23,6 +23,9 @@ for (const plugin of readdirSync(pluginsDir).sort()) {
   const skillsDir = join(pluginsDir, plugin, 'skills');
   if (!existsSync(skillsDir)) continue;
   for (const skill of readdirSync(skillsDir).sort()) {
+    // Bundles like illinois-splunk-mcp/skills/ repeat skills that also have their own plugin;
+    // use the skill's own plugin and bundle each skill once.
+    if (plugin !== skill && existsSync(join(pluginsDir, skill, 'skills', skill))) continue;
     const src = join(skillsDir, skill);
     const skillMd = join(src, 'SKILL.md');
     if (!existsSync(skillMd)) continue;

@@ -14,6 +14,15 @@ npm run package
 
 This copies the skills from `../../plugins` into `skills/`, copies the license and icon, and writes `illinois-splunk-<version>.vsix`. The `.vsix` and `skills/` are git-ignored.
 
+## Code layout and tests
+
+- [extension/extension.js](extension/extension.js) registers the MCP server, the commands, and the token prompt.
+- [extension/proxy.js](extension/proxy.js) is the loopback proxy that adds the bearer token. It doesn't use the `vscode` module.
+
+**Never put the token in the `McpHttpServerDefinition`.** VS Code writes provided definitions, headers included, to a plain-text `.mcp.json` for agent sessions, and agent sessions never call `resolveMcpServerDefinition`. This is why the extension uses the proxy. See [How the token is protected](extension/README.md#how-the-token-is-protected).
+
+Run the proxy tests against a mock MCP server with `npm test` from `vscode/extension`. They check that the token is added, that client `Authorization` and `Cookie` headers are dropped, that SSE responses stream, that `WWW-Authenticate` is removed, and that a wrong key, an `Origin` header, or a bad `Host` is rejected.
+
 ## Release
 
 Releases are built by [.github/workflows/vscode-extension.yml](../.github/workflows/vscode-extension.yml).

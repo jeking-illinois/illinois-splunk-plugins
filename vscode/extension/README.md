@@ -23,6 +23,18 @@ Then reload VS Code (Command Palette → **Developer: Reload Window**).
 
 The URL is saved as the user setting `illinoisSplunk.mcpUrl`. The token goes into VS Code secret storage, which uses your OS credential store, and is never written to a settings file or shown in the server's configuration.
 
+## How the token is protected
+
+VS Code copies every MCP server an extension provides into a plain-text `.mcp.json` under `%APPDATA%\Code\agentPlugins\`, so that Copilot CLI agent sessions can use it. Everything in the server's configuration is copied, including headers. Agent sessions read only that file. They never ask the extension for anything, so the token can't be added later. A server whose configuration uses a prompted `${input:…}` value isn't copied at all, so it isn't available in agent sessions.
+
+So the extension doesn't give VS Code the Splunk URL or the token. It runs a small proxy on `127.0.0.1`, and the server VS Code lists is that proxy: `http://127.0.0.1:<port>/<key>/mcp`. The proxy reads the token from secret storage, adds `Authorization: Bearer <token>` to each request, and forwards the request to the Splunk MCP Server. Responses, including streamed ones, come back unchanged.
+
+- **What's on disk:** only the proxy URL. The token is never in the server configuration, in `.mcp.json`, or in a settings file.
+- **The key:** a new random 256-bit value each time VS Code starts. It's in the proxy URL, so anything that can read `.mcp.json` can use the proxy while VS Code is running. That gives it the same Splunk access as the token, but not the token itself, and it stops working when VS Code closes.
+- **Other limits:** the proxy listens only on `127.0.0.1`. It rejects requests from browsers (any `Origin` header) and requests whose `Host` isn't `127.0.0.1:<port>`, which blocks DNS-rebinding attacks from web pages. It sends nothing but the request to the configured Splunk URL.
+- **No OAuth:** when Splunk rejects a token, it answers 401 with a challenge that points VS Code at an OAuth sign-in. That sign-in can't work with Splunk Cloud, so the proxy removes the challenge and the error says to set a new token instead.
+- **Each window has its own proxy**, with its own port and key.
+
 ## Commands
 
 | Command | What it does |
@@ -50,7 +62,8 @@ Copilot Chat can use these skills, which come from [Splunk Agent Skills](https:/
 ## Troubleshooting
 
 - **No Illinois Splunk MCP in MCP: List Servers:** the URL isn't set. Run **Illinois Splunk: Set MCP Server URL**.
-- **The server starts but returns 401 or 403:** the token is wrong or expired. Run **Illinois Splunk: Set MCP Token**, then restart the server.
+- **The server starts but returns 401 or 403, or shows "Authentication required":** the token is missing, wrong, or expired. Run **Illinois Splunk: Set MCP Token**, then restart the server. The **Illinois Splunk** output channel logs each rejected request.
+- **VS Code asks for an OAuth client ID ("Dynamic Client Registration not supported"):** you're on 0.1.3 or 0.1.4. Choose **Cancel** and update the extension. This extension uses tokens only.
 - **The server isn't in the "Select an MCP Server for this session" picker:** that picker lists only servers for that session type (for example, GitHub Copilot CLI sessions). Illinois Splunk MCP is listed under **MCP: List Servers**, and in Agent mode's tools picker.
 - **No Splunk tools in Copilot Chat:** switch Chat to **Agent** mode and check that the server's tools are turned on in the tools picker.
 

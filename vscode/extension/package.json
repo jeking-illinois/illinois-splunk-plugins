@@ -2,7 +2,7 @@
   "name": "illinois-splunk",
   "displayName": "Illinois Splunk",
   "description": "Illinois Splunk Cloud MCP server and Splunk agent skills for GitHub Copilot Chat.",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "publisher": "jeking-illinois",
   "license": "SEE LICENSE IN LICENSE",
   "repository": {
@@ -89,41 +89,6 @@
         "description": "Author and validate Splunk field and CIM mappings"
       },
       {
-        "path": "./skills/custom-visualization-builder/SKILL.md",
-        "name": "custom-visualization-builder",
-        "description": "Connects to the Illinois Splunk Cloud MCP Server and adds seven Splunk skills; the bearer token is stored in the OS credential store."
-      },
-      {
-        "path": "./skills/data-model-and-search-acceleration/SKILL.md",
-        "name": "data-model-and-search-acceleration",
-        "description": "Connects to the Illinois Splunk Cloud MCP Server and adds seven Splunk skills; the bearer token is stored in the OS credential store."
-      },
-      {
-        "path": "./skills/field-extraction-and-cim-mapping/SKILL.md",
-        "name": "field-extraction-and-cim-mapping",
-        "description": "Connects to the Illinois Splunk Cloud MCP Server and adds seven Splunk skills; the bearer token is stored in the OS credential store."
-      },
-      {
-        "path": "./skills/report-authoring-specialist/SKILL.md",
-        "name": "report-authoring-specialist",
-        "description": "Connects to the Illinois Splunk Cloud MCP Server and adds seven Splunk skills; the bearer token is stored in the OS credential store."
-      },
-      {
-        "path": "./skills/search-performance-optimizer/SKILL.md",
-        "name": "search-performance-optimizer",
-        "description": "Connects to the Illinois Splunk Cloud MCP Server and adds seven Splunk skills; the bearer token is stored in the OS credential store."
-      },
-      {
-        "path": "./skills/splunk-dashboard-converter/SKILL.md",
-        "name": "splunk-dashboard-converter",
-        "description": "Connects to the Illinois Splunk Cloud MCP Server and adds seven Splunk skills; the bearer token is stored in the OS credential store."
-      },
-      {
-        "path": "./skills/splunk-search/SKILL.md",
-        "name": "splunk-search",
-        "description": "Connects to the Illinois Splunk Cloud MCP Server and adds seven Splunk skills; the bearer token is stored in the OS credential store."
-      },
-      {
         "path": "./skills/report-authoring-specialist/SKILL.md",
         "name": "report-authoring-specialist",
         "description": "Define report contracts and readiness without changes"
@@ -147,6 +112,7 @@
   },
   "scripts": {
     "build": "node build.mjs",
-    "package": "node build.mjs && npx --yes @vscode/vsce package --no-dependencies"
+    "package": "node build.mjs && npx --yes @vscode/vsce package --no-dependencies",
+    "test": "node --test test/proxy.test.mjs"
   }
 }

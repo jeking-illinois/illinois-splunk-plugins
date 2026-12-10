@@ -1,17 +1,46 @@
 // Registers the Illinois Splunk MCP server with VS Code.
 // The URL is a normal (non-secret) user setting; the bearer token lives only in
 // VS Code SecretStorage (OS credential store) and is never written to settings.
+//
+// The server definition VS Code sees points at a loopback proxy (see proxy.js) that adds the
+// token to each request. VS Code copies extension-provided definitions, headers included,
+// into a plain-text .mcp.json for agent sessions, so the token must never be in the definition.
 const vscode = require('vscode');
+const { startProxy } = require('./proxy');
 
 const PROVIDER_ID = 'illinoisSplunk';
 const SERVER_LABEL = 'Illinois Splunk MCP';
 const TOKEN_KEY = 'illinoisSplunk.mcpToken';
 const URL_SETTING = 'mcpUrl';
 
+let proxyHandle;
+
 function activate(context) {
   const changed = new vscode.EventEmitter();
+  const output = vscode.window.createOutputChannel('Illinois Splunk', { log: true });
   const config = () => vscode.workspace.getConfiguration('illinoisSplunk');
   const getUrl = () => (config().get(URL_SETTING) || '').trim();
+
+  let proxyPromise;
+  function ensureProxy() {
+    proxyPromise ??= startProxy({
+      getUpstreamUrl: getUrl,
+      getToken: async () => (await context.secrets.get(TOKEN_KEY)) || undefined,
+      log: (msg) => output.warn(msg),
+    }).then(
+      (proxy) => {
+        proxyHandle = proxy;
+        output.info('Token proxy listening on 127.0.0.1.');
+        return proxy;
+      },
+      (err) => {
+        proxyPromise = undefined;
+        output.error(`Could not start the token proxy: ${err.message}`);
+        throw err;
+      },
+    );
+    return proxyPromise;
+  }
 
   async function promptUrl() {
     const url = await vscode.window.showInputBox({
@@ -44,18 +73,20 @@ function activate(context) {
     return value.trim().replace(/^authorization:\s*/i, '').replace(/^bearer(\s+|$)/i, '').trim();
   }
 
-  function definition(url, token) {
-    const headers = token ? { Authorization: `Bearer ${token}` } : {};
-    return new vscode.McpHttpServerDefinition(SERVER_LABEL, vscode.Uri.parse(url), headers);
+  // No headers: the proxy adds the token. The URL holds only a random per-session key.
+  function definition(proxyUrl) {
+    return new vscode.McpHttpServerDefinition(SERVER_LABEL, vscode.Uri.parse(proxyUrl));
   }
 
   context.subscriptions.push(
     changed,
+    output,
+    { dispose: () => proxyHandle?.close() },
     vscode.commands.registerCommand('illinoisSplunk.setUrl', async () => {
       if (await promptUrl()) vscode.window.showInformationMessage('Illinois Splunk MCP URL saved.');
     }),
     vscode.commands.registerCommand('illinoisSplunk.setToken', async () => {
-      if (await promptToken()) vscode.window.showInformationMessage('Illinois Splunk MCP token saved.');
+      if (await promptToken()) vscode.window.showInformationMessage('Illinois Splunk MCP token saved. Restart the server to use it.');
     }),
     vscode.commands.registerCommand('illinoisSplunk.clearToken', async () => {
       await context.secrets.delete(TOKEN_KEY);
@@ -64,25 +95,21 @@ function activate(context) {
     vscode.workspace.onDidChangeConfiguration((e) => {
       if (e.affectsConfiguration(`illinoisSplunk.${URL_SETTING}`)) changed.fire();
     }),
-    context.secrets.onDidChange((e) => {
-      if (e.key === TOKEN_KEY) changed.fire();
-    }),
     vscode.lm.registerMcpServerDefinitionProvider(PROVIDER_ID, {
       onDidChangeMcpServerDefinitions: changed.event,
-      // Non-interactive: list the server once a URL is configured. Never put the token
-      // here: VS Code shows this definition in full (Customizations, MCP: List Servers).
-      // The token is added only in resolveMcpServerDefinition, when the server starts.
+      // Non-interactive: list the server once a URL is configured.
       provideMcpServerDefinitions: async () => {
-        const url = getUrl();
-        return url ? [definition(url, undefined)] : [];
+        if (!getUrl()) return [];
+        const proxy = await ensureProxy();
+        return [definition(proxy.url)];
       },
       // Runs when the user starts the server in the editor: ask for anything missing.
+      // Agent sessions don't call this; there the proxy answers with an error that names
+      // the command to run.
       resolveMcpServerDefinition: async (server) => {
-        const url = getUrl() || (await promptUrl());
-        if (!url) return undefined;
-        const token = (await context.secrets.get(TOKEN_KEY)) || (await promptToken());
-        if (!token) return undefined;
-        return definition(url, token);
+        if (!getUrl() && !(await promptUrl())) return undefined;
+        if (!(await context.secrets.get(TOKEN_KEY)) && !(await promptToken())) return undefined;
+        return server;
       },
     }),
   );
@@ -94,6 +121,8 @@ function activate(context) {
   }
 }
 
-function deactivate() {}
+function deactivate() {
+  return proxyHandle?.close();
+}
 
 module.exports = { activate, deactivate };

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.5
+
+- **Security fix and agent sessions:** VS Code copies every MCP server an extension provides, headers included, into a plain-text `.mcp.json` under `%APPDATA%\Code\agentPlugins\` so Copilot CLI agent sessions can use it. In 0.1.2 that file held the bearer token. 0.1.3 kept the token out, but agent sessions then connected without it, got 401, and VS Code offered an OAuth sign-in that can't work. The server now points at a small proxy on `127.0.0.1` that the extension runs. The proxy adds the token to each request, so the token stays in VS Code secret storage and agent sessions work again. See [How the token is protected](README.md#how-the-token-is-protected).
+- Splunk's OAuth challenge is removed from 401 responses, so VS Code no longer offers an OAuth sign-in. If the token is missing or rejected, the error names **Illinois Splunk: Set MCP Token**.
+- Adds an **Illinois Splunk** output channel that logs proxy errors and rejected tokens.
+- Each skill is now bundled once. 0.1.4 listed all seven skills twice.
+
 ## 0.1.4
 
 - Credit [Splunk Agent Skills](https://github.com/splunk/splunk-agent-skills/tree/main) as the source of the bundled skills: each skill folder now has a `NOTICE` file, and the README names the source next to the skills list.
