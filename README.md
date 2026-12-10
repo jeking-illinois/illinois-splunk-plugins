@@ -48,6 +48,10 @@ For live searches, install `illinois-splunk-mcp` from this marketplace and conne
 
 These skills are distributed under Apache 2.0. Each plugin includes its license and a single `skills/` directory shared by both clients. Source: [Splunk Agent Skills](https://github.com/splunk/splunk-agent-skills/tree/main).
 
+## Orca
+
+The [Orca plugin](orca/illinois-splunk-mcp) offers the Illinois Splunk MCP server to every agent Orca launches. Install it with `orca plugin install https://github.com/jeking-illinois/illinois-splunk-plugins/tree/main/orca/illinois-splunk-mcp`. Then run **Illinois Splunk: Set MCP URL and token** from the command palette. The token is saved to your OS credential store (shared with the Codex plugin).
+
 ## VS Code
 
 The Illinois Splunk MCP server is available for GitHub Copilot Chat in VS Code; see [vscode/](vscode). Tokens go into VS Code's secret storage.

@@ -1,0 +1,43 @@
+# Illinois Splunk MCP for Orca
+
+Offers the Illinois Splunk Cloud MCP Server to every agent Orca launches (Claude Code, Codex, and the others Orca supports). It appears under **Settings → MCP servers → From plugins**.
+
+Your URL and bearer token are kept in your OS credential store (Windows Credential Manager, macOS Keychain, or Linux Secret Service). They never go into Orca's settings, this plugin's files, or the repository.
+
+## Requirements
+
+- Orca 1.4.276 or later
+- [uv](../../codex/plugins/illinois-splunk-mcp/README.md#install-uv) on your `PATH`
+
+## Install
+
+```
+orca plugin install https://github.com/jeking-illinois/illinois-splunk-plugins/tree/main/orca/illinois-splunk-mcp
+```
+
+Orca lists the access the plugin asks for and prints an `--approve <fingerprint>` command. Re-run with it to approve.
+
+## Set your token
+
+Open a workspace, then run **Illinois Splunk: Set MCP URL and token** from the command palette. A terminal named "Illinois Splunk setup" opens and asks for:
+
+1. The Illinois Splunk MCP HTTPS URL
+2. Your bearer token (typing is hidden)
+
+If pasting into the hidden prompt doesn't work on Windows, use **Illinois Splunk: Set MCP URL and token from clipboard (Windows)** instead: copy the token when asked, then press Enter.
+
+Start a new agent session to connect. **Illinois Splunk: Forget saved MCP token** removes the saved credential.
+
+The credential is shared with the [Codex plugin](../../codex/plugins/illinois-splunk-mcp), so if you already set that up, there's nothing to do here.
+
+## How it works
+
+Orca plugin MCP servers can't carry an `Authorization` header, so the plugin starts a local stdio server instead:
+
+```
+uv run --script <pinned splunk_mcp.py URL> serve
+```
+
+[`splunk_mcp.py`](../../codex/plugins/illinois-splunk-mcp/splunk_mcp.py) reads the URL and token from the OS credential store and proxies to the remote endpoint with `Authorization: Bearer <token>`. The manifest pins the script to a commit, so a later change to the repository can't change what runs. The worker registers the palette commands and opens the setup terminal. It needs these permissions: read the focused workspace, open a terminal, and focus it.
+
+If you also added `illinois-splunk-mcp` by hand under Orca's own MCP servers, remove that entry so agents don't get it twice.
