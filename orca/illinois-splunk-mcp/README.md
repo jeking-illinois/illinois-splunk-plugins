@@ -11,11 +11,17 @@ Your URL and bearer token are kept in your OS credential store (Windows Credenti
 
 ## Install
 
-```
-orca plugin install https://github.com/jeking-illinois/illinois-splunk-plugins/tree/main/orca/illinois-splunk-mcp
-```
+This repository is an Orca plugin catalog ([orca-catalog.json](../../orca-catalog.json)). Install from it in either of two ways:
 
-Orca lists the access the plugin asks for and prints an `--approve <fingerprint>` command. Re-run with it to approve.
+- **Link:** open <orca://plugins/jeking-illinois.illinois-splunk-mcp?catalog=https://github.com/jeking-illinois/illinois-splunk-plugins.git>. Orca shows the access the plugin asks for; approve it.
+- **CLI:** add the catalog, then install the plugin. Each command prints an `--approve <fingerprint>` command the first time. Re-run with it to approve.
+
+  ```
+  orca plugin catalog add jeking-illinois/illinois-splunk-plugins
+  orca plugin install jeking-illinois.illinois-splunk-mcp
+  ```
+
+Installing from the catalog keeps the plugin up to date when a new release is listed.
 
 ## Set your token
 
