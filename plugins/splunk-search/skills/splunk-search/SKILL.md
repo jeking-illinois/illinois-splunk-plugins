@@ -29,6 +29,8 @@ metadata:
       - support-ready search summaries
 ---
 
+<!-- Modified by jeking-illinois from Splunk Agent Skills (https://github.com/splunk/splunk-agent-skills/tree/main/skills/splunk-search): runs searches through the Illinois Splunk MCP connector instead of splunkctl. Apache-2.0; see LICENSE and NOTICE. -->
+
 # Splunk Search
 
 Adapted from Splunk Agent Skills for the Illinois Splunk MCP connector.

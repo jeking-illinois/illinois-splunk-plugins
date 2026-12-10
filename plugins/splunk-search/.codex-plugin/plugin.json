@@ -1,6 +1,6 @@
 {
   "name": "splunk-search",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Run bounded read-only SPL searches through Illinois Splunk MCP.",
   "homepage": "https://github.com/splunk/splunk-agent-skills/tree/main",
   "repository": "https://github.com/jeking-illinois/illinois-splunk-plugins",

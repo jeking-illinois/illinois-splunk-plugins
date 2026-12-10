@@ -17,7 +17,7 @@ Claude Code asks for the server URL and your token. Paste the token by itself, w
 
 ## Skills
 
-The plugin includes these skills:
+The plugin includes these skills, which come from [Splunk Agent Skills](https://github.com/splunk/splunk-agent-skills/tree/main), published by Splunk under the Apache 2.0 license. `splunk-search` is adapted to use the Illinois Splunk MCP connector; the others are unchanged, except that `splunk-dashboard-converter` leaves out upstream's `tools/` folder. Each skill folder includes the license and a `NOTICE` file naming its source.
 
 | Skill | What it does |
 | --- | --- |
@@ -30,8 +30,6 @@ The plugin includes these skills:
 | report-authoring-specialist | Defines report contracts and readiness without changing anything. |
 
 If you installed any of these as separate plugins from this marketplace, uninstall them, for example `/plugin uninstall splunk-search@illinois-splunk-plugins`. Otherwise Claude Code loads each skill twice.
-
-The skills are Apache 2.0, adapted from [Splunk Agent Skills](https://github.com/splunk/splunk-agent-skills); each skill folder includes its license.
 
 ## Change the URL or token
 

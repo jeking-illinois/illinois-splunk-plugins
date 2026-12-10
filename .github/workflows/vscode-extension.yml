@@ -64,7 +64,7 @@ jobs:
           gh release create "${GITHUB_REF_NAME}" \
             "illinois-splunk-${VERSION}.vsix" illinois-splunk.vsix \
             --title "Illinois Splunk for VS Code ${VERSION}" \
-            --notes "Install: download illinois-splunk.vsix, then in VS Code run **Extensions: Install from VSIX...**, or run \`code --install-extension illinois-splunk.vsix\`. See the [extension README](https://github.com/${GITHUB_REPOSITORY}/tree/main/vscode/extension#readme)." \
+            --notes "Install: download illinois-splunk.vsix, then in VS Code run **Extensions: Install from VSIX...**, or run \`code --install-extension illinois-splunk.vsix\`. See the [extension README](https://github.com/${GITHUB_REPOSITORY}/tree/main/vscode/extension#readme). Bundled skills come from [Splunk Agent Skills](https://github.com/splunk/splunk-agent-skills/tree/main) (Apache 2.0)." \
             --latest
 
       - name: Publish to Visual Studio Marketplace

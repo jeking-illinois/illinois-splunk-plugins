@@ -35,7 +35,7 @@ After changing the URL or token, restart the server: **MCP: List Servers** → *
 
 ## Skills
 
-Copilot Chat can use these skills:
+Copilot Chat can use these skills, which come from [Splunk Agent Skills](https://github.com/splunk/splunk-agent-skills/tree/main), published by Splunk under the Apache 2.0 license. `splunk-search` is adapted to use the Illinois Splunk MCP connector; the others are unchanged, except that `splunk-dashboard-converter` leaves out upstream's `tools/` folder. Each skill folder includes the license and a `NOTICE` file naming its source.
 
 | Skill | What it does |
 | --- | --- |

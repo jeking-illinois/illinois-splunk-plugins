@@ -1,6 +1,6 @@
 {
   "name": "illinois-splunk-mcp",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Connects to the Illinois Splunk Cloud MCP Server and adds seven Splunk skills; the bearer token is stored in the OS credential store.",
   "author": {
     "name": "jeking-illinois"

@@ -1,3 +1,5 @@
+# Modified by jeking-illinois from Splunk Agent Skills (https://github.com/splunk/splunk-agent-skills/tree/main/skills/splunk-search):
+# uses the Illinois Splunk MCP connector instead of splunkctl. Apache-2.0.
 interface:
   display_name: "Splunk Search"
   short_description: "Run bounded read-only SPL searches through Illinois Splunk MCP."

@@ -1,0 +1,12 @@
+splunk-search
+
+This skill comes from Splunk Agent Skills, published by Splunk (github.com/splunk).
+Original source: https://github.com/splunk/splunk-agent-skills/tree/main/skills/splunk-search
+Splunk Agent Skills: https://github.com/splunk/splunk-agent-skills/tree/main
+
+Licensed under the Apache License, Version 2.0; see LICENSE in this folder.
+
+Changes: Modified by jeking-illinois for the University of Illinois: searches run through the Illinois Splunk MCP connector (splunk_run_query) instead of the splunkctl CLI. Changed files: SKILL.md, agents/openai.yaml.
+
+Redistributed by jeking-illinois in Illinois Splunk Plugins:
+https://github.com/jeking-illinois/illinois-splunk-plugins

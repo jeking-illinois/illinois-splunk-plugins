@@ -1,0 +1,12 @@
+search-performance-optimizer
+
+This skill comes from Splunk Agent Skills, published by Splunk (github.com/splunk).
+Original source: https://github.com/splunk/splunk-agent-skills/tree/main/skills/search-performance-optimizer
+Splunk Agent Skills: https://github.com/splunk/splunk-agent-skills/tree/main
+
+Licensed under the Apache License, Version 2.0; see LICENSE in this folder.
+
+Changes: Redistributed unmodified.
+
+Redistributed by jeking-illinois in Illinois Splunk Plugins:
+https://github.com/jeking-illinois/illinois-splunk-plugins

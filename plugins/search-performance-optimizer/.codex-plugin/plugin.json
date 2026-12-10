@@ -1,6 +1,6 @@
 {
   "name": "search-performance-optimizer",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Optimize existing Splunk searches from evidence",
   "homepage": "https://github.com/splunk/splunk-agent-skills/tree/main",
   "repository": "https://github.com/jeking-illinois/illinois-splunk-plugins",

@@ -68,6 +68,8 @@ If the plugin page says "Couldn't read its access" and **Install & enable** is g
 
 ## Skills
 
+These skills come from [Splunk Agent Skills](https://github.com/splunk/splunk-agent-skills/tree/main), published by Splunk under the Apache 2.0 license. `splunk-search` is adapted to use the Illinois Splunk MCP connector; the others are unchanged, except that `splunk-dashboard-converter` leaves out upstream's `tools/` folder. Each skill folder includes the license and a `NOTICE` file naming its source.
+
 The Claude Code plugin and the VS Code extension include all of them. Codex installs each skill separately.
 
 | Skill | What it does |
