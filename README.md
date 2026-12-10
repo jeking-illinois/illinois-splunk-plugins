@@ -53,12 +53,21 @@ These skills are distributed under Apache 2.0. Each plugin includes its license 
 The [Orca plugin](orca/illinois-splunk-mcp) offers the Illinois Splunk MCP server to every agent Orca launches. This repository is also an Orca plugin catalog ([orca-catalog.json](orca-catalog.json)).
 
 1. [Install uv](codex/plugins/illinois-splunk-mcp/README.md#install-uv).
-2. Open <orca://plugins/jeking-illinois.illinois-splunk-mcp?catalog=https://github.com/jeking-illinois/illinois-splunk-plugins.git> and approve the plugin. Or, from a terminal, run each command and re-run it with the `--approve <fingerprint>` it prints:
+2. Install the plugin from this repository's catalog. Choose one:
+   - **Install link:** run this in PowerShell, or paste the link into your browser's address bar. Orca asks you to add the catalog, then shows the plugin for you to install and approve.
 
-   ```
-   orca plugin catalog add jeking-illinois/illinois-splunk-plugins
-   orca plugin install jeking-illinois.illinois-splunk-mcp
-   ```
+     ```powershell
+     Start-Process "orca://plugins/jeking-illinois.illinois-splunk-mcp?catalog=https://github.com/jeking-illinois/illinois-splunk-plugins.git"
+     ```
+
+   - **CLI:** run each command, then re-run it with the `--approve <fingerprint>` it prints.
+
+     ```
+     orca plugin catalog add jeking-illinois/illinois-splunk-plugins
+     orca plugin install jeking-illinois.illinois-splunk-mcp
+     ```
+
+   Don't use **Install plugin → Git URL** with this repository's URL. That dialog installs only a plugin at the repository root, and this plugin is in `orca/illinois-splunk-mcp`.
 
 3. In a workspace, run **Illinois Splunk: Set MCP URL and token** from the command palette. The token is saved to your OS credential store (shared with the Codex plugin).
 4. Start a new agent session.

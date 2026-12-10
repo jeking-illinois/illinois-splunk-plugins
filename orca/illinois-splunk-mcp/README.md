@@ -13,7 +13,12 @@ Your URL and bearer token are kept in your OS credential store (Windows Credenti
 
 This repository is an Orca plugin catalog ([orca-catalog.json](../../orca-catalog.json)). Install from it in either of two ways:
 
-- **Link:** open <orca://plugins/jeking-illinois.illinois-splunk-mcp?catalog=https://github.com/jeking-illinois/illinois-splunk-plugins.git>. Orca shows the access the plugin asks for; approve it.
+- **Install link:** run this in PowerShell, or paste the link into your browser's address bar. Orca asks you to add the catalog, then shows the plugin and the access it asks for; install and approve it.
+
+  ```powershell
+  Start-Process "orca://plugins/jeking-illinois.illinois-splunk-mcp?catalog=https://github.com/jeking-illinois/illinois-splunk-plugins.git"
+  ```
+
 - **CLI:** add the catalog, then install the plugin. Each command prints an `--approve <fingerprint>` command the first time. Re-run with it to approve.
 
   ```
@@ -21,7 +26,7 @@ This repository is an Orca plugin catalog ([orca-catalog.json](../../orca-catalo
   orca plugin install jeking-illinois.illinois-splunk-mcp
   ```
 
-Installing from the catalog keeps the plugin up to date when a new release is listed.
+Installing from the catalog keeps the plugin up to date when a new release is listed. **Install plugin → Git URL** with the repository URL doesn't work: that dialog installs only a plugin at the repository root, and this plugin is in a subfolder.
 
 ## Set your token
 
