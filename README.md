@@ -24,9 +24,13 @@ Every client below keeps the token in your OS credential store (Windows Credenti
 
 ## VS Code
 
-1. Download [illinois-splunk.vsix](https://github.com/jeking-illinois/illinois-splunk-plugins/releases/latest/download/illinois-splunk.vsix).
-2. In VS Code, run **Extensions: Install from VSIX...** from the Command Palette and choose the file.
-3. Follow the [setup steps](vscode/extension/README.md#set-up): set the URL, start the server, and paste your token.
+1. Run this in PowerShell. It downloads the latest release and installs it; run it again any time to update. Then reload VS Code.
+
+   ```powershell
+   $f = "$env:TEMP\illinois-splunk.vsix"; Invoke-WebRequest https://github.com/jeking-illinois/illinois-splunk-plugins/releases/latest/download/illinois-splunk.vsix -OutFile $f; code --install-extension $f --force
+   ```
+
+2. Follow the [setup steps](vscode/extension/README.md#set-up): set the URL, start the server, and paste your token.
 
 ## Claude Code
 

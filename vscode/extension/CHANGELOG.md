@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.3
+
+- **Security fix:** the bearer token was included in the server definition VS Code lists, so it appeared in plain text in the Customizations view and **MCP: List Servers**. The token is now added only when the server starts. If you used 0.1.2, run **Illinois Splunk: Clear MCP Token**, set a new token, and ask your Splunk administrator to revoke the old one.
+
 ## 0.1.2
 
 - Use the full-size Illinois Splunk icon and Illinois navy banner on the Marketplace listing.

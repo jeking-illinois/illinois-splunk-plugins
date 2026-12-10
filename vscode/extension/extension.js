@@ -69,12 +69,12 @@ function activate(context) {
     }),
     vscode.lm.registerMcpServerDefinitionProvider(PROVIDER_ID, {
       onDidChangeMcpServerDefinitions: changed.event,
-      // Non-interactive: list the server once a URL is configured. The token is
-      // included when already stored so non-editor consumers get a usable definition.
+      // Non-interactive: list the server once a URL is configured. Never put the token
+      // here: VS Code shows this definition in full (Customizations, MCP: List Servers).
+      // The token is added only in resolveMcpServerDefinition, when the server starts.
       provideMcpServerDefinitions: async () => {
         const url = getUrl();
-        if (!url) return [];
-        return [definition(url, await context.secrets.get(TOKEN_KEY))];
+        return url ? [definition(url, undefined)] : [];
       },
       // Runs when the user starts the server in the editor: ask for anything missing.
       resolveMcpServerDefinition: async (server) => {

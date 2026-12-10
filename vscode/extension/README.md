@@ -4,23 +4,24 @@ Connects GitHub Copilot Chat to the University of Illinois Splunk Cloud MCP Serv
 
 **Requirements:** VS Code 1.110 or later and GitHub Copilot Chat. You'll also need the Illinois Splunk MCP Server URL and a personal Splunk bearer token; ask your Splunk administrator for both.
 
-## Install
+## Install and update
 
-1. Download [illinois-splunk.vsix](https://github.com/jeking-illinois/illinois-splunk-plugins/releases/latest/download/illinois-splunk.vsix).
-2. In VS Code, open the Command Palette, run **Extensions: Install from VSIX...**, and choose the file. Or, from a terminal:
+Run this in PowerShell. It downloads the latest release and installs it; run it again any time to update:
 
-   ```
-   code --install-extension illinois-splunk.vsix
-   ```
+```powershell
+$f = "$env:TEMP\illinois-splunk.vsix"; Invoke-WebRequest https://github.com/jeking-illinois/illinois-splunk-plugins/releases/latest/download/illinois-splunk.vsix -OutFile $f; code --install-extension $f --force
+```
+
+Then reload VS Code (Command Palette → **Developer: Reload Window**).
 
 ## Set up
 
-1. When the extension starts, it asks for the MCP Server URL. Choose **Set URL** and paste it. (You can also run **Illinois Splunk: Set MCP Server URL** from the Command Palette at any time.)
-2. Run **MCP: List Servers**, select **Illinois Splunk MCP**, and choose **Start Server**.
+1. A prompt asks for the MCP Server URL. Choose **Set URL** and paste it. (To change it later, run **Illinois Splunk: Set MCP Server URL**.)
+2. Open Copilot Chat in **Agent** mode, click the tools icon, and start **Illinois Splunk MCP**. Or run **MCP: List Servers**, select **Illinois Splunk MCP**, and choose **Start Server**.
 3. Paste your bearer token when asked. The token by itself, `Bearer <token>`, and `Authorization: Bearer <token>` all work.
-4. Open Copilot Chat in **Agent** mode. Ask, for example, "List the Splunk indexes I can search."
+4. Ask, for example, "List the Splunk indexes I can search."
 
-The URL is saved as the user setting `illinoisSplunk.mcpUrl`. The token goes into VS Code secret storage, which uses your OS credential store, and is never written to a settings file.
+The URL is saved as the user setting `illinoisSplunk.mcpUrl`. The token goes into VS Code secret storage, which uses your OS credential store, and is never written to a settings file or shown in the server's configuration.
 
 ## Commands
 
@@ -50,6 +51,7 @@ Copilot Chat can use these skills:
 
 - **No Illinois Splunk MCP in MCP: List Servers:** the URL isn't set. Run **Illinois Splunk: Set MCP Server URL**.
 - **The server starts but returns 401 or 403:** the token is wrong or expired. Run **Illinois Splunk: Set MCP Token**, then restart the server.
+- **The server isn't in the "Select an MCP Server for this session" picker:** that picker lists only servers for that session type (for example, GitHub Copilot CLI sessions). Illinois Splunk MCP is listed under **MCP: List Servers**, and in Agent mode's tools picker.
 - **No Splunk tools in Copilot Chat:** switch Chat to **Agent** mode and check that the server's tools are turned on in the tools picker.
 
 ## Uninstall

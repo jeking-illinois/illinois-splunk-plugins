@@ -2,7 +2,7 @@
   "name": "illinois-splunk",
   "displayName": "Illinois Splunk",
   "description": "Illinois Splunk Cloud MCP server and Splunk agent skills for GitHub Copilot Chat.",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "publisher": "jeking-illinois",
   "license": "SEE LICENSE IN LICENSE",
   "repository": {
