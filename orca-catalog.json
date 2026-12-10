@@ -50,7 +50,7 @@
           "images": {
             "icon": {
               "path": "orca/illinois-splunk-mcp/assets/illinois-splunk.png",
-              "alt": "Illinois Splunk MCP",
+              "alt": "Illinois Splunk",
               "sha256": "070c73c03969ba913665995e4d2d07541e34069f9635bc5a8460bd63dfbfa1bc",
               "width": 512,
               "height": 512
@@ -87,7 +87,16 @@
             "workspace:read",
             "workspace:write",
             "terminal:send"
-          ]
+          ],
+          "images": {
+            "icon": {
+              "path": "orca/illinois-splunk-mcp/assets/illinois-splunk.png",
+              "alt": "Illinois Splunk",
+              "sha256": "070c73c03969ba913665995e4d2d07541e34069f9635bc5a8460bd63dfbfa1bc",
+              "width": 512,
+              "height": 512
+            }
+          }
         }
       ]
     }
