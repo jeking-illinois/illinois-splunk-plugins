@@ -46,6 +46,33 @@ codex plugin marketplace add jeking-illinois/illinois-splunk-plugins
 codex plugin add illinois-splunk-mcp@illinois-splunk-plugins
 ```
 
+## More than one server
+
+To use more than one token, for example your everyday token and one for an admin or service role, save each extra one under its own name with `--name`, then add an MCP server for it. Every server's URL and token stay in your OS credential store. Without `--name`, the helper uses the default server that the plugin connects to.
+
+Names can be up to 60 letters, digits, `.`, `_` or `-`, and must start with a letter or digit. They aren't case-sensitive.
+
+1. Save the credentials. This example uses the name `admin`; on macOS or Linux, leave out `--from-clipboard`.
+
+   ```powershell
+   uv run --script https://raw.githubusercontent.com/jeking-illinois/illinois-splunk-plugins/e6f188fe0b324a07d009005c91e56c917c049469/codex/plugins/illinois-splunk-mcp/splunk_mcp.py configure --name admin --from-clipboard
+   ```
+
+2. Add the server to `~/.codex/config.toml` (or `$CODEX_HOME/config.toml`):
+
+   ```toml
+   [mcp_servers.illinois-splunk-admin]
+   command = "uv"
+   args = ["run", "--script", "https://raw.githubusercontent.com/jeking-illinois/illinois-splunk-plugins/e6f188fe0b324a07d009005c91e56c917c049469/codex/plugins/illinois-splunk-mcp/splunk_mcp.py", "serve", "--name", "admin"]
+   startup_timeout_sec = 90
+   ```
+
+3. Restart the app. The new server's tools appear under `illinois-splunk-admin`.
+
+To change its token, run step 1 again. To remove it, delete the `config.toml` entry and run `uv run --script <URL above> forget --name admin`.
+
+The URL above pins the helper to a commit, so a later change to this repository can't change what runs. The same commands work for any MCP client that can run a local command, including [Claude Code](../../../plugins/illinois-splunk-mcp/README.md#more-than-one-server) and [Orca](../../../orca/illinois-splunk-mcp/README.md#more-than-one-server).
+
 ## Rotate or remove credentials
 
-Run the setup command again to replace the endpoint and token together, then restart the app. To remove the local credential, run `uv run --script "$helper" forget`, then uninstall the plugin in the directory. Revoking a token at Splunk is a separate action.
+Run the setup command again to replace the endpoint and token together, then restart the app. To remove the local credential, run `uv run --script "$helper" forget` (add `--name <name>` for a named server), then uninstall the plugin in the directory. Revoking a token at Splunk is a separate action.

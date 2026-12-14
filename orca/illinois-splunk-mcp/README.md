@@ -41,6 +41,21 @@ Start a new agent session to connect. **Illinois Splunk: Forget saved MCP token*
 
 The credential is shared with the [Codex plugin](../../codex/plugins/illinois-splunk-mcp), so if you already set that up, there's nothing to do here.
 
+## More than one server
+
+The plugin offers one server, the default one. To add another with a different token:
+
+1. Run **Illinois Splunk: Add a named MCP server (URL and token)** from the command palette. In the "Illinois Splunk setup" terminal, enter a name (for example `admin`), the URL, and the token.
+2. In Orca's own MCP server settings, add a server named, for example, `illinois-splunk-admin` with command `uv` and these arguments:
+
+   ```
+   run --script https://raw.githubusercontent.com/jeking-illinois/illinois-splunk-plugins/e6f188fe0b324a07d009005c91e56c917c049469/codex/plugins/illinois-splunk-mcp/splunk_mcp.py serve --name admin
+   ```
+
+3. Start a new agent session.
+
+To remove it, delete that MCP server entry, then run `uv run --script <URL above> forget --name admin` in a terminal. **Forget saved MCP token** removes only the default server. See [More than one server](../../codex/plugins/illinois-splunk-mcp/README.md#more-than-one-server) for name rules.
+
 ## Troubleshooting
 
 - **"Couldn't read its access" and a greyed-out Install & enable button:** Orca hasn't added this repository's catalog. Check with `orca plugin catalog list`; it should list **Illinois Splunk Plugins**. If it doesn't, add it with the CLI step above, then click **Retry** on the plugin page.

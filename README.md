@@ -66,6 +66,13 @@ Add skills with `codex plugin add <skill>@illinois-splunk-plugins`.
 
 If the plugin page says "Couldn't read its access" and **Install & enable** is greyed out, the catalog wasn't added. Run `orca plugin catalog add jeking-illinois/illinois-splunk-plugins`, approve it, then click **Retry**. See the [Orca plugin guide](orca/illinois-splunk-mcp/README.md) for the CLI install, troubleshooting, and how it works. Don't use Orca's **Install plugin → Git URL** with this repository: it can't install a plugin from a subfolder.
 
+## More than one server
+
+You can connect several Illinois Splunk MCP servers at once, each with its own name and token, for example one for your everyday token and one for an admin or service role. Each token still stays in your OS credential store.
+
+- **VS Code:** run **Illinois Splunk: Add MCP Server** for each one. See [More than one server](vscode/extension/README.md#more-than-one-server).
+- **Claude Code, Codex, and Orca:** the plugin connects the default server. Save more under a name with the helper's `--name` option, then add an MCP server entry that runs it. See the guides for [Claude Code](plugins/illinois-splunk-mcp/README.md#more-than-one-server), [Codex](codex/plugins/illinois-splunk-mcp/README.md#more-than-one-server), and [Orca](orca/illinois-splunk-mcp/README.md#more-than-one-server).
+
 ## Skills
 
 These skills come from [Splunk Agent Skills](https://github.com/splunk/splunk-agent-skills/tree/main), published by Splunk under the Apache 2.0 license. `splunk-search` is adapted to use the Illinois Splunk MCP connector; the others are unchanged, except that `splunk-dashboard-converter` leaves out upstream's `tools/` folder. Each skill folder includes the license and a `NOTICE` file naming its source.

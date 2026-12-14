@@ -39,6 +39,26 @@ If you installed any of these as separate plugins from this marketplace, uninsta
 
 Then run `/mcp` to reconnect, or restart Claude Code.
 
+## More than one server
+
+The plugin connects one server with one token. To add more, for example one with a token for an admin or service role, use the helper script from the Codex plugin. It keeps each URL and token in your OS credential store under a name you choose and connects over stdio, so the token is never written to `~/.claude.json`. It needs [uv](../../codex/plugins/illinois-splunk-mcp/README.md#install-uv).
+
+1. Save the credentials in your own terminal. This example uses the name `admin`; on macOS or Linux, leave out `--from-clipboard`.
+
+   ```powershell
+   uv run --script https://raw.githubusercontent.com/jeking-illinois/illinois-splunk-plugins/e6f188fe0b324a07d009005c91e56c917c049469/codex/plugins/illinois-splunk-mcp/splunk_mcp.py configure --name admin --from-clipboard
+   ```
+
+2. Add the server to Claude Code:
+
+   ```
+   claude mcp add --scope user illinois-splunk-admin -- uv run --script https://raw.githubusercontent.com/jeking-illinois/illinois-splunk-plugins/e6f188fe0b324a07d009005c91e56c917c049469/codex/plugins/illinois-splunk-mcp/splunk_mcp.py serve --name admin
+   ```
+
+3. Restart Claude Code, or run `/mcp`. The tools appear under `illinois-splunk-admin`.
+
+To remove it, run `claude mcp remove --scope user illinois-splunk-admin`, then `uv run --script <URL above> forget --name admin`. Don't use `claude mcp add --header "Authorization: Bearer …"` for this: that saves the token in plain text in `~/.claude.json`. See [More than one server](../../codex/plugins/illinois-splunk-mcp/README.md#more-than-one-server) for name rules.
+
 ## Update
 
 ```

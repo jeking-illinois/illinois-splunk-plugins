@@ -6,7 +6,7 @@ import type { OrcaWorkerApi } from 'orca/worker'
 
 // Same pinned script the manifest's mcpServers entry runs, so setup and serve agree on storage.
 export const SCRIPT =
-  'https://raw.githubusercontent.com/jeking-illinois/illinois-splunk-plugins/b2e86d70fde63cd2bc5dc324ce6ade80a7fffad8/codex/plugins/illinois-splunk-mcp/splunk_mcp.py'
+  'https://raw.githubusercontent.com/jeking-illinois/illinois-splunk-plugins/e6f188fe0b324a07d009005c91e56c917c049469/codex/plugins/illinois-splunk-mcp/splunk_mcp.py'
 
 const ACTIONS: Record<string, { title: string; args: string; done: string }> = {
   configure: {
@@ -18,6 +18,11 @@ const ACTIONS: Record<string, { title: string; args: string; done: string }> = {
     title: 'Illinois Splunk setup',
     args: 'configure --from-clipboard',
     done: 'Follow the prompts in the "Illinois Splunk setup" terminal, then start a new agent session.'
+  },
+  configureNamed: {
+    title: 'Illinois Splunk setup',
+    args: 'configure --ask-name',
+    done: 'Enter a server name, the MCP URL, and its token in the "Illinois Splunk setup" terminal. Then add an MCP server in Orca that runs the command it prints.'
   },
   forget: {
     title: 'Illinois Splunk forget',
