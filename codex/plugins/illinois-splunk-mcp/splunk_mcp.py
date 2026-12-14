@@ -8,6 +8,7 @@ import getpass
 import json
 import os
 from pathlib import Path
+import re
 import subprocess
 import sys
 from urllib.parse import urlsplit
@@ -16,6 +17,16 @@ from keyring.errors import KeyringError
 
 SERVICE = "illinois-splunk-plugins.codex"
 ACCOUNT = "illinois-splunk-mcp"
+NAME_PATTERN = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]{0,59}")
+
+
+def account_for(name):
+    """Credential-store account: the default server keeps the original account name."""
+    if name is None:
+        return ACCOUNT
+    if not NAME_PATTERN.fullmatch(name):
+        raise SystemExit("Use a --name of up to 60 letters, digits, '.', '_' or '-', starting with a letter or digit.")
+    return f"{ACCOUNT}:{name.lower()}"
 
 
 def credential_store():
@@ -73,28 +84,44 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("action", choices=["configure", "serve", "forget"])
     parser.add_argument("--from-clipboard", action="store_true", help="Read the token from the Windows clipboard during setup.")
+    parser.add_argument("--name", help="Server name, to keep several URL and token pairs (for example one per Splunk role). "
+                                       "Omit for the default server.")
+    parser.add_argument("--ask-name", action="store_true", help="Ask for the server name during configure.")
     args = parser.parse_args()
     action = args.action
+    if args.ask_name and action != "configure":
+        parser.error("--ask-name is available with configure.")
     if args.from_clipboard and (action != "configure" or sys.platform != "win32"):
         parser.error("--from-clipboard is available with configure on Windows.")
     store = credential_store()
     if action == "configure":
         if not sys.stdin.isatty() or not sys.stderr.isatty():
             raise SystemExit("Run configure in your own interactive terminal.")
+        name = args.name
+        if args.ask_name and name is None:
+            name = input("Server name (letters, digits, '.', '_' or '-'; leave empty for the default server): ").strip() or None
+        account = account_for(name)
         url = input("Illinois Splunk MCP HTTPS URL: ").strip()
         check_endpoint(url)
         token = read_token(args.from_clipboard)
-        store.set_password(SERVICE, ACCOUNT, json.dumps([url, token]))
-        print("Saved to your OS credential store. Open a new chat to connect.")
+        store.set_password(SERVICE, account, json.dumps([url, token]))
+        if name is None:
+            print("Saved to your OS credential store. Open a new chat to connect.")
+        else:
+            print(f'Saved "{name}" to your OS credential store. Add an MCP server that runs: serve --name {name}')
         return
 
-    saved = store.get_password(SERVICE, ACCOUNT)
+    account = account_for(args.name)
+    label = "the default server" if args.name is None else f'"{args.name}"'
+    saved = store.get_password(SERVICE, account)
     if action == "forget":
         if saved is not None:
-            store.delete_password(SERVICE, ACCOUNT)
+            store.delete_password(SERVICE, account)
+            print(f"Removed {label} from your OS credential store.")
         return
     if saved is None:
-        raise SystemExit("Run the Illinois Splunk plugin's one-time credential setup first.")
+        configure = "configure" if args.name is None else f"configure --name {args.name}"
+        raise SystemExit(f"No credentials are saved for {label}. Run the Illinois Splunk helper's {configure} first.")
 
     from mcp_proxy.streamablehttp_client import run_streamablehttp_client
 

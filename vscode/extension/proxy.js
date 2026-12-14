@@ -23,12 +23,6 @@ const DROP_RESPONSE_HEADERS = new Set([
   'www-authenticate',
 ]);
 
-function sameSecret(a, b) {
-  const x = Buffer.from(a);
-  const y = Buffer.from(b);
-  return x.length === y.length && crypto.timingSafeEqual(x, y);
-}
-
 function sendError(res, status, message) {
   if (res.headersSent) {
     res.destroy();
@@ -40,14 +34,18 @@ function sendError(res, status, message) {
 }
 
 /**
- * Starts the proxy on 127.0.0.1 with an OS-assigned port.
- * @param {{ getUpstreamUrl: () => string, getToken: () => Promise<string | undefined>, log?: (msg: string) => void }} options
- * @returns {Promise<{ url: string, close: () => Promise<void> }>}
+ * Starts the proxy on 127.0.0.1 with an OS-assigned port. One proxy serves every configured
+ * server; each server gets its own random key, and the key in the request path picks the server.
+ * @param {{
+ *   resolveTarget: (id: string) => Promise<{ name: string, url: string, token: string | undefined } | undefined>,
+ *   log?: (msg: string) => void,
+ * }} options
+ * @returns {Promise<{ urlFor: (id: string) => string, close: () => Promise<void> }>}
  */
-function startProxy({ getUpstreamUrl, getToken, log = () => {} }) {
-  // Random per-session path segment: only a client that was given the definition can use the proxy.
-  const key = crypto.randomBytes(32).toString('base64url');
-  const basePath = `/${key}/mcp`;
+function startProxy({ resolveTarget, log = () => {} }) {
+  // Random per-session path segment per server: only a client that was given the definition can use it.
+  const idsByKey = new Map();
+  const keysById = new Map();
   let port = 0;
 
   const server = http.createServer(async (req, res) => {
@@ -58,21 +56,27 @@ function startProxy({ getUpstreamUrl, getToken, log = () => {} }) {
       if (req.headers.host !== `127.0.0.1:${port}` || req.headers.origin !== undefined) {
         return sendError(res, 403, 'Forbidden');
       }
-      if (!sameSecret(path, basePath)) {
+      const match = /^\/([A-Za-z0-9_-]{43})\/mcp$/.exec(path);
+      const id = match && idsByKey.get(match[1]);
+      if (id === undefined || id === null) {
         return sendError(res, 404, 'Not found');
       }
 
-      const upstreamUrl = getUpstreamUrl();
-      if (!upstreamUrl) {
-        return sendError(res, 503, 'Illinois Splunk MCP Server URL is not set. Run "Illinois Splunk: Set MCP Server URL" in VS Code.');
+      const target = await resolveTarget(id);
+      if (!target) {
+        return sendError(res, 404, 'This Illinois Splunk MCP server was removed. Start a new session.');
       }
-      const token = await getToken();
+      if (!target.url) {
+        return sendError(res, 503, `No URL is set for "${target.name}". Run "Illinois Splunk: Set MCP Server URL" in VS Code.`);
+      }
+      const token = target.token;
       if (!token) {
-        return sendError(res, 401, 'No Illinois Splunk MCP token is saved. Run "Illinois Splunk: Set MCP Token" in VS Code.');
+        return sendError(res, 401, `No token is saved for "${target.name}". Run "Illinois Splunk: Set MCP Token" in VS Code.`);
       }
+      const upstreamUrl = target.url;
 
-      const target = new URL(upstreamUrl);
-      if (query) target.search = target.search ? `${target.search}&${query}` : `?${query}`;
+      const targetUrl = new URL(upstreamUrl);
+      if (query) targetUrl.search = targetUrl.search ? `${targetUrl.search}&${query}` : `?${query}`;
 
       const headers = {};
       for (const [name, value] of Object.entries(req.headers)) {
@@ -80,14 +84,14 @@ function startProxy({ getUpstreamUrl, getToken, log = () => {} }) {
       }
       headers.authorization = `Bearer ${token}`;
 
-      const transport = target.protocol === 'https:' ? https : http;
-      const upstream = transport.request(target, { method: req.method, headers }, (upRes) => {
+      const transport = targetUrl.protocol === 'https:' ? https : http;
+      const upstream = transport.request(targetUrl, { method: req.method, headers }, (upRes) => {
         const outHeaders = {};
         for (const [name, value] of Object.entries(upRes.headers)) {
           if (!DROP_RESPONSE_HEADERS.has(name)) outHeaders[name] = value;
         }
         if (upRes.statusCode === 401 || upRes.statusCode === 403) {
-          log(`Splunk rejected the token (HTTP ${upRes.statusCode}). Set a new one with "Illinois Splunk: Set MCP Token".`);
+          log(`Splunk rejected the token for "${target.name}" (HTTP ${upRes.statusCode}). Set a new one with "Illinois Splunk: Set MCP Token".`);
         }
         res.writeHead(upRes.statusCode || 502, upRes.statusMessage, outHeaders);
         // Flush headers right away so streamed (SSE) responses start immediately.
@@ -96,7 +100,7 @@ function startProxy({ getUpstreamUrl, getToken, log = () => {} }) {
         upRes.on('error', () => res.destroy());
       });
       upstream.on('error', (err) => {
-        log(`Upstream request failed: ${err.message}`);
+        log(`"${target.name}": upstream request failed: ${err.message}`);
         sendError(res, 502, `Could not reach the Illinois Splunk MCP Server: ${err.message}`);
       });
       // Client went away (e.g. closed SSE stream): stop the upstream request too.
@@ -119,7 +123,15 @@ function startProxy({ getUpstreamUrl, getToken, log = () => {} }) {
       server.off('error', reject);
       port = server.address().port;
       resolve({
-        url: `http://127.0.0.1:${port}${basePath}`,
+        urlFor: (id) => {
+          let key = keysById.get(id);
+          if (!key) {
+            key = crypto.randomBytes(32).toString('base64url');
+            keysById.set(id, key);
+            idsByKey.set(key, id);
+          }
+          return `http://127.0.0.1:${port}/${key}/mcp`;
+        },
         close: () => new Promise((done) => {
           server.closeAllConnections?.();
           server.close(() => done());

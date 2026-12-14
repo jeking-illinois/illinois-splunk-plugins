@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.0
+
+- **Named servers:** add as many Illinois Splunk MCP servers as you need, each with its own name, URL and token, for example one per Splunk role. Use the new commands **Add MCP Server**, **Rename MCP Server** and **Remove MCP Server**. **Set MCP Server URL**, **Set MCP Token** and **Clear MCP Token** ask which server when you have more than one. See [More than one server](README.md#more-than-one-server).
+- The new setting `illinoisSplunk.servers` replaces `illinoisSplunk.mcpUrl`. On first start, the existing URL and token move to a server named **Illinois Splunk MCP**.
+- Every server goes through the token proxy, each with its own random key.
+
 ## 0.1.5
 
 - **Security fix and agent sessions:** VS Code copies every MCP server an extension provides, headers included, into a plain-text `.mcp.json` under `%APPDATA%\Code\agentPlugins\` so Copilot CLI agent sessions can use it. In 0.1.2 that file held the bearer token. 0.1.3 kept the token out, but agent sessions then connected without it, got 401, and VS Code offered an OAuth sign-in that can't work. The server now points at a small proxy on `127.0.0.1` that the extension runs. The proxy adds the token to each request, so the token stays in VS Code secret storage and agent sessions work again. See [How the token is protected](README.md#how-the-token-is-protected).

@@ -21,7 +21,7 @@ This copies the skills from `../../plugins` into `skills/`, copies the license a
 
 **Never put the token in the `McpHttpServerDefinition`.** VS Code writes provided definitions, headers included, to a plain-text `.mcp.json` for agent sessions, and agent sessions never call `resolveMcpServerDefinition`. This is why the extension uses the proxy. See [How the token is protected](extension/README.md#how-the-token-is-protected).
 
-Run the proxy tests against a mock MCP server with `npm test` from `vscode/extension`. They check that the token is added, that client `Authorization` and `Cookie` headers are dropped, that SSE responses stream, that `WWW-Authenticate` is removed, and that a wrong key, an `Origin` header, or a bad `Host` is rejected.
+Run the tests with `npm test` from `vscode/extension`. [test/extension.test.mjs](extension/test/extension.test.mjs) runs `extension.js` against a stub of the `vscode` module. It checks that 0.1.x settings migrate, that each named server gets its own definition and key with no token in it, and that add, rename, and remove keep each token with its server. [test/proxy.test.mjs](extension/test/proxy.test.mjs) runs the proxy against a mock MCP server. The proxy tests check that each server's token is added, that client `Authorization` and `Cookie` headers are dropped, that SSE responses stream, that `WWW-Authenticate` is removed, and that a wrong key, an `Origin` header, or a bad `Host` is rejected.
 
 ## Release
 
@@ -31,8 +31,8 @@ Releases are built by [.github/workflows/vscode-extension.yml](../.github/workfl
 2. Tag the commit `vscode-v<version>` and push the tag:
 
    ```
-   git tag vscode-v0.1.2
-   git push origin vscode-v0.1.2
+   git tag vscode-v<version>
+   git push origin vscode-v<version>
    ```
 
 The workflow checks that the tag matches `package.json`, builds the `.vsix`, and creates a GitHub release with two copies of it: `illinois-splunk-<version>.vsix` and `illinois-splunk.vsix`. The second copy keeps this link pointing at the newest release:

@@ -2,7 +2,7 @@
   "name": "illinois-splunk",
   "displayName": "Illinois Splunk",
   "description": "Illinois Splunk Cloud MCP server and Splunk agent skills for GitHub Copilot Chat.",
-  "version": "0.1.5",
+  "version": "0.2.0",
   "publisher": "jeking-illinois",
   "license": "SEE LICENSE IN LICENSE",
   "repository": {
@@ -41,15 +41,58 @@
     "configuration": {
       "title": "Illinois Splunk",
       "properties": {
+        "illinoisSplunk.servers": {
+          "type": "array",
+          "default": [],
+          "scope": "application",
+          "markdownDescription": "Illinois Splunk MCP servers, one per name. Use several to connect with different tokens, for example one per Splunk role. Each token is kept in VS Code secret storage under the server name, never here. Use **Illinois Splunk: Add MCP Server** rather than editing this by hand.",
+          "items": {
+            "type": "object",
+            "required": [
+              "name",
+              "url"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 60,
+                "description": "Server name shown in MCP: List Servers and the tools picker. Must be unique."
+              },
+              "url": {
+                "type": "string",
+                "pattern": "^https://",
+                "description": "Full URL of the Illinois Splunk MCP Server endpoint."
+              }
+            }
+          }
+        },
         "illinoisSplunk.mcpUrl": {
           "type": "string",
           "default": "",
           "scope": "application",
-          "description": "Full URL of the Illinois Splunk MCP Server endpoint. The bearer token is kept separately in VS Code secret storage."
+          "deprecationMessage": "Replaced by illinoisSplunk.servers. The extension moves this value there automatically.",
+          "description": "Deprecated: replaced by illinoisSplunk.servers."
         }
       }
     },
     "commands": [
+      {
+        "command": "illinoisSplunk.addServer",
+        "title": "Add MCP Server",
+        "category": "Illinois Splunk"
+      },
+      {
+        "command": "illinoisSplunk.renameServer",
+        "title": "Rename MCP Server",
+        "category": "Illinois Splunk"
+      },
+      {
+        "command": "illinoisSplunk.removeServer",
+        "title": "Remove MCP Server",
+        "category": "Illinois Splunk"
+      },
       {
         "command": "illinoisSplunk.setUrl",
         "title": "Set MCP Server URL",
@@ -113,6 +156,6 @@
   "scripts": {
     "build": "node build.mjs",
     "package": "node build.mjs && npx --yes @vscode/vsce package --no-dependencies",
-    "test": "node --test test/proxy.test.mjs"
+    "test": "node --test test/proxy.test.mjs test/extension.test.mjs"
   }
 }
